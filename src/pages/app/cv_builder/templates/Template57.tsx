@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { IconMail, IconPhone, IconMapPin } from "./components/Icon";
 
 interface NamedItem {
@@ -167,7 +168,7 @@ export default function Template57({ profile }: Template57Props) {
                 <img
                   src={
                     profileInfo?.picture
-                      ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                      ? getFileUrl(profileInfo.picture)
                       : "https://placehold.co/120x120?text=Photo"
                   }
                   alt="profile"

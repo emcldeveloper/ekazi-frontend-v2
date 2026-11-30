@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { IconMail, IconPhone, IconMapPin } from "./components/Icon";
 
 interface T51OutlineHeadingProps {
@@ -226,7 +227,7 @@ export default function Template51({ profile }: Template51Props) {
               <img
                 src={
                   profileInfo?.picture
-                    ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                    ? getFileUrl(profileInfo.picture)
                     : "https://placehold.co/90x130?text=Photo"
                 }
                 alt="profile"

@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import type { ReactNode } from "react";
 
 interface T38SectionProps {
@@ -266,7 +267,7 @@ export default function Template38({ profile }: Template38Props) {
             <img
               src={
                 profileInfo?.picture
-                  ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                  ? getFileUrl(profileInfo.picture)
                   : "https://placehold.co/80x80?text=Photo"
               }
               alt="profile"

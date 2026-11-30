@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { IconMail, IconPhone, IconMapPin } from "./components/Icon";
 
 interface T34ChipProps {
@@ -171,7 +172,7 @@ export default function Template34({ profile }: Template34Props) {
           <img
             src={
               profileInfo?.picture
-                ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                ? getFileUrl(profileInfo.picture)
                 : "https://placehold.co/90x90?text=Photo"
             }
             alt="profile"

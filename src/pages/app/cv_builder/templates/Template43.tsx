@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { IconMail, IconPhone, IconMapPin } from "./components/Icon";
 
 interface T43SectionHeadingProps {
@@ -291,7 +292,7 @@ export default function Template43({ profile }: Template43Props) {
               <img
                 src={
                   profileInfo?.picture
-                    ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                    ? getFileUrl(profileInfo.picture)
                     : "https://placehold.co/75x75?text=Photo"
                 }
                 alt="profile"

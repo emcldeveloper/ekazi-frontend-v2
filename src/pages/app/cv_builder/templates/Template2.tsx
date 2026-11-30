@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { capitalizeText } from "@/utils/helpers";
 import { SideSection, Section } from "./components/SectionHelpers";
 
@@ -105,7 +106,7 @@ export default function Template2({ profile }: Template2Props) {
           <img
             src={
               profileInfo?.picture
-                ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                ? getFileUrl(profileInfo.picture)
                 : "https://placehold.co/90x90?text=Photo"
             }
             alt="profile"

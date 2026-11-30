@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import type { ReactNode } from "react";
 
 // Inline SVG icons to replace react-icons/fa
@@ -349,7 +350,7 @@ export default function Template39({ profile }: Template39Props) {
               <img
                 src={
                   profileInfo?.picture
-                    ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                    ? getFileUrl(profileInfo.picture)
                     : "https://placehold.co/110x110?text=Photo"
                 }
                 alt="profile"

@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import type { ReactNode } from "react";
 import { IconMail, IconPhone, IconMapPin } from "./components/Icon";
 
@@ -260,7 +261,7 @@ export default function Template69({ profile }: Template69Props) {
               <img
                 src={
                   profileInfo?.picture
-                    ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                    ? getFileUrl(profileInfo.picture)
                     : "https://placehold.co/90x90?text=Photo"
                 }
                 alt="profile"

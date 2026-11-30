@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { IconMail, IconPhone } from "./components/Icon";
 
 interface T65SectionTitleProps {
@@ -250,7 +251,7 @@ export default function Template65({ profile }: Template65Props) {
           >
             {profileInfo?.picture ? (
               <img
-                src={`https://api.ekazi.co.tz/${profileInfo.picture}`}
+                src={getFileUrl(profileInfo.picture)}
                 alt="profile"
                 style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 onError={(e) =>

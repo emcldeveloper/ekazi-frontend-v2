@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { capitalizeText } from "@/utils/helpers";
 
 interface NamedItem {
@@ -275,7 +276,7 @@ export default function Template6({ profile }: Template6Props) {
             <img
               src={
                 profileInfo?.picture
-                  ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                  ? getFileUrl(profileInfo.picture)
                   : "https://placehold.co/100x100?text=Photo"
               }
               alt="profile"

@@ -9,13 +9,11 @@ import { Badge } from "@/components/ui/badge";
 import { useCVData } from "@/context/TemplatesContext";
 
 import { TEMPLATES } from "./data/constants";
-import { useCVCount, useCVNormalized, useIncrementCVCount } from "@/hooks/cv";
+import { useCVCount, useCVNormalized } from "@/hooks/cv";
 import TemplateThumbnail from "./components/TemplateThumbnail";
 
 export default function CVTemplatesPage() {
   const navigate = useNavigate();
-
-  const applicant_id = 31914;
 
   // CV counts
   const { data } = useCVCount();
@@ -31,18 +29,7 @@ export default function CVTemplatesPage() {
     return Number(found?.view ?? 0);
   };
 
-  // Add cv counts
-  const { mutate: incrementCvCount } = useIncrementCVCount();
-  const handlecvincrementSubmit = (templateId: any) => {
-    if (!templateId || !applicant_id) return;
-
-    const formData = new FormData();
-    formData.append("template_id", String(templateId));
-    formData.append("view_count", String(1));
-    formData.append("applicant_id", String(applicant_id));
-
-    incrementCvCount(formData);
-  };
+  // Increment/Add cv counts
 
   const [activeTab, setActiveTab] = useState("all");
 
@@ -113,7 +100,6 @@ export default function CVTemplatesPage() {
                 <Card
                   key={t.id}
                   onClick={() => {
-                    handlecvincrementSubmit(t.id);
                     handlePreview(t.id);
                   }}
                   className="p-0  hover:border-gray-300 hover:shadow-lg transition-all overflow-hidden group cursor-pointer"

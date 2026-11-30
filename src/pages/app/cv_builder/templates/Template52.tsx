@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { IconMail, IconPhone, IconMapPin } from "./components/Icon";
 
 interface T52SectionHeadingProps {
@@ -216,7 +217,7 @@ export default function Template52({ profile }: Template52Props) {
             <img
               src={
                 profileInfo?.picture
-                  ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                  ? getFileUrl(profileInfo.picture)
                   : "https://placehold.co/100x100?text=Photo"
               }
               alt="profile"

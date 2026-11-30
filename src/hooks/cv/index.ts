@@ -1,4 +1,5 @@
-export * from "./useCVBuilder";
+export * from "./useGenerateCv";
+export * from "./useGenerateCoverLetter";
 export * from "./useCVCount";
 export * from "./useCVNormalized";
 export * from "./useIncrementCVCount";

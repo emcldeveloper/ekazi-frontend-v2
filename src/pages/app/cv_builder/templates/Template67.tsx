@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 interface NamedItem {
   name: string;
 }
@@ -171,7 +172,7 @@ export default function Template67({ profile }: Template67Props) {
             <img
               src={
                 profileInfo?.picture
-                  ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                  ? getFileUrl(profileInfo.picture)
                   : "https://placehold.co/90x110?text=Photo"
               }
               alt="profile"

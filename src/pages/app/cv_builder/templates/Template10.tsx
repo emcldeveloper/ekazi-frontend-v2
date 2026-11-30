@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import {
   OrangeSectionTitle,
   OrangeSideSection,
@@ -346,7 +347,7 @@ export default function Template10({ profile }: Template10Props) {
             <img
               src={
                 profileInfo?.picture
-                  ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                  ? getFileUrl(profileInfo.picture)
                   : "https://placehold.co/120x140?text=Photo"
               }
               alt="profile"

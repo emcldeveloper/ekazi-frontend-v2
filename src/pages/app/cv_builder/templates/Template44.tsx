@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { IconMail, IconPhone } from "./components/Icon";
 
 interface T44DiamondMarkerProps {
@@ -330,7 +331,7 @@ export default function Template44({ profile }: Template44Props) {
             <img
               src={
                 profileInfo?.picture
-                  ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                  ? getFileUrl(profileInfo.picture)
                   : "https://placehold.co/80x100?text=Photo"
               }
               alt="profile"

@@ -1,5 +1,6 @@
-import cvApi from "@/lib/axios-cv";
+import api from "@/lib/axios";
 import oldApi from "@/lib/axios-old";
+import type { GenerateCoverLetterPayload } from "@/@types/cover-letter";
 
 export const getCvCountApi = async () => {
   const res = await oldApi.get("/applicant/getcvno");
@@ -17,31 +18,17 @@ export const getCvProfileApi = async (applicantId: any) => {
 };
 
 // GENERATE CV PDF
-export const cvBuilderApi = async (applicantId: any) => {
-  const res = await oldApi.get(`/cv/cv_builder/${applicantId}`);
-  return res?.data;
-};
 
-export const generateCvPdf = async ({
-  template,
-  name,
-  applicantId,
-}: {
-  template: any;
-  name: any;
-  applicantId: any;
+export const generateCvPdf = async (payload: {
+  template: string;
+  name: string;
+  applicantId: number;
 }) => {
-  const response = await cvApi.get("/generatePdf", {
-    params: {
-      template,
-      name,
-      applicantId,
-    },
-  });
+  const res = await api.post("/applicant/cv/pdf", payload);
 
-  window.open(response.data.body.link, "_blank");
+  window.open(res.data.body.link, "_blank");
 
-  return response.data;
+  return res.data;
 };
 
 /**
@@ -88,5 +75,16 @@ export const downloadsApi = async (payload: any) => {
 
 export const getCvDownloadsApi = async (template_id: any) => {
   const res = await oldApi.get(`/cv/downloads/${template_id}`);
+  return res.data;
+};
+
+// COVER LETTERS APIs
+export const generateCoverLetter = async (
+  payload: GenerateCoverLetterPayload,
+) => {
+  const res = await api.post("/applicant/cover-letter/pdf", payload);
+
+  window.open(res.data.body.link, "_blank");
+
   return res.data;
 };

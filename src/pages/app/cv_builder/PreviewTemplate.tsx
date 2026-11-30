@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 
 import { useCVData } from "@/context/TemplatesContext";
+import type { Applicant } from "@/@types/profile/profile";
+import { getErrorMessage } from "@/utils/axios-helpers";
 
 import { TEMPLATES } from "./data/constants";
 import {
@@ -13,6 +15,7 @@ import {
   useCVCount,
   useCvDownloads,
   useCVNormalized,
+  useGenerateCv,
   useGetBookmarkCv,
   useGetCvDownloads,
   useLogoLoader,
@@ -20,7 +23,6 @@ import {
   useSubscriptionPlans,
 } from "@/hooks/cv";
 import MultiPageA4Preview from "./templates/components/MultiPageA4Preview";
-import MultiPageA4Download from "./templates/components/MultiPageA4Download";
 import DownloadModal from "./components/DownloadModal";
 import PaymentModal from "./components/PaymentModal";
 
@@ -38,23 +40,17 @@ interface SelectedPaymentPlan {
   period: string;
 }
 
-interface PdfElementRef {
-  current: HTMLDivElement | null;
-}
-
 interface TemplateViewCount {
   template_no: number | string;
   view?: number | string | null;
 }
 
 const PreviewTemplate = () => {
-  const applicant_id = 31941;
   const { id } = useParams();
   const navigate = useNavigate();
   const templateId = Number(id);
 
   const [showModal, setShowModal] = useState(false);
-  const [isDownloading, setIsDownloading] = useState(false);
   const [openPaymentModal, setOpenPaymentModal] = useState(false);
   const [paymentPlan, setPaymentPlan] = useState<SelectedPaymentPlan | null>(
     null,
@@ -89,7 +85,8 @@ const PreviewTemplate = () => {
   };
   const selectedViewCount = getTemplateViewCount(templateId);
 
-  const { data: templateData } = useCVData();
+  const { data: templateData } = useCVData() as { data?: Applicant };
+  const applicant_id = templateData?.applicant_id;
   const profile = useCVNormalized(templateData);
   const logoSrc = useLogoLoader("/assets/logos/logo.png");
   const watermarkSrc = useLogoLoader("/assets/logos/ekazi-tie.png");
@@ -117,8 +114,6 @@ const PreviewTemplate = () => {
 
   const scaledContainerRef = useRef<HTMLDivElement>(null);
   const previewRef = useRef<HTMLDivElement>(null);
-  const freeRef = useRef<HTMLDivElement>(null); // watermark = true  → free download
-  const proRef = useRef<HTMLDivElement>(null); // watermark = false → pro download
 
   // Scale A4 to fit container width
   const recalcScale = useCallback(() => {
@@ -146,120 +141,48 @@ const PreviewTemplate = () => {
     );
   };
 
-  // Core PDF generator
-  const generatePdfFromBackend = async (
-    elementRef: PdfElementRef,
-    fileName: string,
-    withWatermark: boolean = true,
-  ) => {
-    if (!elementRef?.current) return;
+  // Generate the CV PDF on the backend. The service opens the returned link.
+  const { mutate: generateCv, isPending: isDownloading } = useGenerateCv();
 
-    try {
-      setIsDownloading(true);
-      toast("Generating PDF...");
+  const downloadCv = () => {
+    setShowModal(false);
 
-      // Convert logo to base64 — Puppeteer can't reach frontend relative URLs
-      let logoBase64 = "";
-      let watermarkBase64 = "";
-
-      if (logoSrc) {
-        try {
-          const r = await fetch(logoSrc);
-          const blob = await r.blob();
-          logoBase64 = await new Promise<string>((resolve) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result as string);
-            reader.readAsDataURL(blob);
-          });
-        } catch (err) {
-          console.error("Failed to convert logo to base64", err);
-        }
-      }
-
-      if (watermarkSrc) {
-        try {
-          const r = await fetch(watermarkSrc);
-          const blob = await r.blob();
-          watermarkBase64 = await new Promise<string>((resolve) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result as string);
-            reader.readAsDataURL(blob);
-          });
-        } catch (err) {
-          console.error("Failed to convert watermark to base64", err);
-        }
-      }
-
-      const html = `<!DOCTYPE html>
-<html>
-  <head><meta charset="utf-8" /></head>
-  <body>${elementRef.current.outerHTML}</body>
-</html>`;
-
-      const response = await fetch(
-        // "http://localhost:5001/api/pdf/generate",
-        "https://cvtemplate.ekazi.co.tz/api/pdf/generate",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            html,
-            watermark: withWatermark,
-            logoBase64,
-            watermarkBase64,
-          }),
-        },
-      );
-
-      if (!response.ok) throw new Error("Failed to generate PDF");
-
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = fileName;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.URL.revokeObjectURL(url);
-
-      toast.success("PDF Downloaded");
-
-      countCvDownloads({
-        template_id: templateId,
-        template_name: templateName,
-      });
-    } catch (err) {
-      console.error(err);
-      toast.error("Failed to generate PDF");
-    } finally {
-      setIsDownloading(false);
+    if (!applicant_id) {
+      toast.error("Your profile is still loading. Please try again.");
+      return;
     }
+
+    toast("Generating PDF...");
+
+    generateCv(
+      {
+        template: String(templateId),
+        name: safeFileName,
+        applicantId: applicant_id,
+      },
+      {
+        onSuccess: () => {
+          toast.success("PDF generated");
+          countCvDownloads({
+            template_id: templateId,
+            template_name: templateName,
+          });
+          saveDownloadedCv({
+            applicant_id,
+            template: templateName,
+            cv_name: finalFileName,
+          });
+        },
+        onError: (error) => {
+          toast.error(getErrorMessage(error));
+        },
+      },
+    );
   };
 
   // Download handlers
   const handleDownloadClick = () => {
     setShowModal(true);
-  };
-
-  const handleDownloadFree = () => {
-    setShowModal(false);
-    generatePdfFromBackend(freeRef, finalFileName, true);
-    saveDownloadedCv({
-      applicant_id,
-      template: templateName,
-      cv_name: finalFileName,
-    });
-  };
-
-  const handleDownloadPro = () => {
-    setShowModal(false);
-    generatePdfFromBackend(proRef, finalFileName, false);
-    saveDownloadedCv({
-      applicant_id,
-      template: templateName,
-      cv_name: finalFileName,
-    });
   };
 
   const handlePayPerDownload = (plan: PaymentPlan) => {
@@ -339,36 +262,14 @@ const PreviewTemplate = () => {
             {SelectedComponent && <SelectedComponent profile={profile} />}
           </MultiPageA4Preview>
         </div>
-
-        {/* Hidden off-screen renders — used only for PDF capture */}
-        {SelectedComponent && (
-          <div
-            style={{
-              position: "absolute",
-              left: "-9999px",
-              top: 0,
-              zIndex: -1,
-            }}
-          >
-            {/* freeRef → with watermark (free / pay-per-download) */}
-            <MultiPageA4Download containerRef={freeRef} shadow={false}>
-              <SelectedComponent profile={profile} />
-            </MultiPageA4Download>
-
-            {/* proRef → no watermark (standard / premium subscribers) */}
-            <MultiPageA4Download containerRef={proRef} shadow={false}>
-              <SelectedComponent profile={profile} />
-            </MultiPageA4Download>
-          </div>
-        )}
       </div>
 
       <DownloadModal
         open={showModal}
         onClose={() => setShowModal(false)}
         subscriptionStatus={subscriptionStatus}
-        onDownloadFree={handleDownloadFree}
-        onDownloadPro={handleDownloadPro}
+        onDownloadFree={downloadCv}
+        onDownloadPro={downloadCv}
         onPayPerDownload={handlePayPerDownload}
         subscriptionPlans={subscriptionPlans}
         pdfName={pdfName}
@@ -379,7 +280,7 @@ const PreviewTemplate = () => {
         open={openPaymentModal}
         onClose={() => setOpenPaymentModal(false)}
         plan={paymentPlan}
-        onSuccess={() => generatePdfFromBackend(freeRef, fileName, true)}
+        onSuccess={downloadCv}
       />
     </>
   );

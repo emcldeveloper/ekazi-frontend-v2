@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import type { ReactNode } from "react";
 interface NamedItem {
   name: string;
@@ -176,7 +177,7 @@ export default function Template47({ profile }: Template47Props) {
           <img
             src={
               profileInfo?.picture
-                ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                ? getFileUrl(profileInfo.picture)
                 : "https://placehold.co/80x80?text=Photo"
             }
             alt="profile"

@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { AsideLabel, SectionHeading } from "./components/SectionHelpers";
 import { IconMail, IconPhone, IconMapPin } from "./components/Icon";
 
@@ -112,7 +113,7 @@ export default function Template8({ profile }: Template8Props) {
             <img
               src={
                 profileInfo?.picture
-                  ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                  ? getFileUrl(profileInfo.picture)
                   : "https://placehold.co/120x120?text=Photo"
               }
               alt="profile"

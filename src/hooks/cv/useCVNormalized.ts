@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { formatDate } from "@/utils/helpers";
 
 type CVDateValue = Parameters<typeof formatDate>[0];
@@ -165,7 +166,7 @@ export function useCVNormalized(payload: any) {
       .replace(/\s+/g, " ")
       .trim() || "—";
 
-  const profileImgUrl = `https://api.ekazi.co.tz/${profile?.picture}`;
+  const profileImgUrl = getFileUrl(profile?.picture);
 
   const trainings = training.map((t: CVTraining) => ({
     name: t?.name,

@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { IconMail, IconPhone, IconMapPin } from "./components/Icon";
 
 interface T58ContentGroupProps {
@@ -406,7 +407,7 @@ export default function Template58({ profile }: Template58Props) {
                 <img
                   src={
                     profileInfo?.picture
-                      ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                      ? getFileUrl(profileInfo.picture)
                       : "https://placehold.co/100x160?text=Photo"
                   }
                   alt="profile"

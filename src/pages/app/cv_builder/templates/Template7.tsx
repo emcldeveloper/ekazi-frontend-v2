@@ -1,3 +1,4 @@
+import { getFileUrl } from "@/utils/file-helpers";
 import { capitalizeText } from "@/utils/helpers";
 
 interface Education {
@@ -103,7 +104,7 @@ export default function Template7({ profile }: { profile: Template7Profile }) {
           <img
             src={
               profileInfo?.picture
-                ? `https://api.ekazi.co.tz/${profileInfo.picture}`
+                ? getFileUrl(profileInfo.picture)
                 : "https://placehold.co/90x90?text=Photo"
             }
             alt="profile"
