@@ -1,6 +1,10 @@
 import api from "@/lib/axios";
 import oldApi from "@/lib/axios-old";
-import type { GenerateCoverLetterPayload } from "@/@types/cover-letter";
+import type {
+  CoverLetterListResponse,
+  GenerateCoverLetterPayload,
+} from "@/@types/cover-letter";
+import type { CvListResponse } from "@/@types/cv";
 
 export const getCvCountApi = async () => {
   const res = await oldApi.get("/applicant/getcvno");
@@ -17,74 +21,61 @@ export const getCvProfileApi = async (applicantId: any) => {
   return res.data;
 };
 
-// GENERATE CV PDF
-
-export const generateCvPdf = async (payload: {
+// GENERATE CV PDF FROM RENDERED HTML
+// The backend renders the template HTML (as shown in the browser) to a PDF.
+export interface GenerateCvPdfPayload {
   template: string;
   name: string;
-  applicantId: number;
-}) => {
-  const res = await api.post("/applicant/cv/pdf", payload);
+  applicantId?: number;
+  watermark?: boolean;
+  logoBase64?: string;
+  watermarkBase64?: string;
+}
 
-  window.open(res.data.body.link, "_blank");
+// Posts rendered template HTML to a PDF endpoint. Resolves to the PDF file
+// itself, or to a download link when the API responds with JSON
+// (`{ data: { link } }` or `{ body: { link } }`).
+const renderHtmlPdf = async (
+  url: string,
+  payload: GenerateCvPdfPayload | GenerateCoverLetterPayload,
+): Promise<Blob | string> => {
+  const res = await api.post<Blob>(url, payload, {
+    responseType: "blob",
+  });
 
-  return res.data;
+  const contentType = String(res.headers["content-type"] ?? "");
+  if (!contentType.includes("application/json")) return res.data;
+
+  const json = JSON.parse(await res.data.text());
+  const link = json?.data?.link ?? json?.body?.link;
+
+  if (!link) {
+    throw new Error(
+      "The PDF was generated, but no download link was returned.",
+    );
+  }
+
+  return link;
 };
 
-/**
- * Save downloaded CVs
- */
-export const saveCvApi = async (payload: any) => {
-  const res = await oldApi.post("/applicant/savedCv", payload);
-  return res.data;
-};
+export const generateCvPdf = (payload: GenerateCvPdfPayload) =>
+  renderHtmlPdf("/applicant/cv/pdf", payload);
 
-/**
- * Fetch downloaded CVs
- */
-export const getMyCvApi = async (applicantId: number) => {
-  const res = await oldApi.get(`/applicant/mycv/${applicantId}`);
-
-  return res.data;
-};
-
-/**
- * Delete downloaded CVs
- */
-export const deleteCvApi = async (id: number) => {
-  const res = await oldApi.delete(`/applicant/deletecv/${id}`);
-  return res.data;
-};
-
-// Bookmark CV Templates
-export const bookmarkApi = async (payload: any) => {
-  const res = await oldApi.post("/cv/bookmarks", payload);
-  return res.data;
-};
-
-export const getBookmarksApi = async (applicant_id: any) => {
-  const res = await oldApi.get(`/cv/bookmarks/${applicant_id}`);
-  return res.data;
-};
-
-// Bookmark CV Templates
-export const downloadsApi = async (payload: any) => {
-  const res = await oldApi.post("/cv/downloads", payload);
-  return res.data;
-};
-
-export const getCvDownloadsApi = async (template_id: any) => {
-  const res = await oldApi.get(`/cv/downloads/${template_id}`);
+// View downloaded cvs
+export const getCvs = async (): Promise<CvListResponse> => {
+  const res = await api.get<CvListResponse>(`/applicant/cv/pdf`);
   return res.data;
 };
 
 // COVER LETTERS APIs
-export const generateCoverLetter = async (
-  payload: GenerateCoverLetterPayload,
-) => {
-  const res = await api.post("/applicant/cover-letter/pdf", payload);
+// Same flow as the CV: the rendered letter HTML is converted to a PDF.
+export const generateCoverLetter = (payload: GenerateCoverLetterPayload) =>
+  renderHtmlPdf("/applicant/cover-letter/pdf", payload);
 
-  window.open(res.data.body.link, "_blank");
-
+// View saved cover letters
+export const getCoverLetters = async (): Promise<CoverLetterListResponse> => {
+  const res = await api.get<CoverLetterListResponse>(
+    `/applicant/cover-letter/pdf`,
+  );
   return res.data;
 };

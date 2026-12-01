@@ -48,11 +48,11 @@ eKazi is a Tanzanian jobs platform built as a React 19, TypeScript, Vite 8 SPA. 
 
 - Follow service → domain hook → page/component. See `jobs.service.ts`, `hooks/jobs/useJobs.ts` and `pages/website/jobs/JobsPage.tsx`. Include query parameters in array query keys and export hooks through the domain's `index.ts`.
 - Invalidate affected queries after mutations; profile-section mutations invalidate `["applicant-profile"]`. Reuse lookup hooks from `hooks/universals/` for form selects.
-- Use the appropriate existing Axios client: `lib/axios.ts` for the main API, `axios-old.ts` for the old API and `axios-cv.ts` for CV requests. The main client adds the bearer token from localStorage.
+- Use the appropriate existing Axios client: `lib/axios.ts` for the main API and `axios-old.ts` for the old API. The main client adds the bearer token from localStorage.
 - Profile sections separate display, create/update/delete dialogs and shared forms. Follow `profile/components/trainings/`: React Hook Form, `FormData` for attachments, Sonner toasts and `getErrorMessage` from `utils/axios-helpers.ts`.
 - Add routes in `App.tsx`. Authenticated routes nest beneath `ProtectedRoutes` and `AppLayout`; the guard checks localStorage `token` and `verified` and fetches the user. Public pages use `HomeLayout`. Review `vite.config.ts`'s `staticRoutes` when changing public routes.
 - Reuse `pages/website/salary_calculator/components/SalaryCalculator` for both public and authenticated calculators. CV templates and preview/download helpers live under `pages/app/cv_builder/`.
-- URL configuration reads `VITE_FRONTEND_URL`, `VITE_BASE_URL`, `VITE_API_URL`, `VITE_OLD_API_URL` and `VITE_CV_API_URL`. Keep local values in the ignored `.env`.
+- URL configuration reads `VITE_FRONTEND_URL`, `VITE_BASE_URL`, `VITE_API_URL` and `VITE_OLD_API_URL`. Keep local values in the ignored `.env`.
 
 ## Commands and validation
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm, type FieldErrors } from "react-hook-form";
 import { toast } from "sonner";
@@ -42,12 +42,15 @@ import { Textarea } from "@/components/ui/textarea";
 import type { Applicant } from "@/@types/profile/profile";
 import type { CoverLetterContent } from "@/@types/cover-letter";
 import { useCVData } from "@/context/TemplatesContext";
-import { useCVNormalized, useGenerateCoverLetter } from "@/hooks/cv";
+import {
+  useCVNormalized,
+  useGenerateCoverLetter,
+  useLogoLoader,
+} from "@/hooks/cv";
 import { getErrorMessage } from "@/utils/axios-helpers";
 
-import CoverLetterTemplate1, {
-  COVER_LETTER_TEMPLATE_ID,
-} from "./templates/CoverLetterTemplate1";
+import { A4_W } from "../cv_builder/data/constants";
+import CoverLetterTemplate1 from "./templates/CoverLetterTemplate1";
 import {
   DEFAULT_RECIPIENT_TITLE,
   toFileName,
@@ -188,6 +191,13 @@ const CreateCoverLetter = () => {
   const { mutate: generateCoverLetter, isPending: isGenerating } =
     useGenerateCoverLetter();
 
+  // Downscaled to roughly its rendered size (footer logo ~14px tall) so the
+  // PDF request payload stays small.
+  const logoSrc = useLogoLoader("/assets/logos/logo.png", 120);
+
+  // Unscaled off-screen render whose HTML is sent to the PDF service.
+  const downloadRef = useRef<HTMLDivElement>(null);
+
   const values = watch();
 
   const letter = useMemo<CoverLetterContent>(
@@ -243,24 +253,52 @@ const CreateCoverLetter = () => {
   };
 
   const onDownload = (formValues: CoverLetterFormValues) => {
-    if (!applicantId) {
+    const element = downloadRef.current;
+    if (!applicantId || !element) {
       toast.error("Your profile is still loading. Please try again.");
       return;
     }
 
     const fallbackName = `${fullName || "My"} Cover Letter`;
+    const fileName = toFileName(
+      formValues.letterName || fallbackName,
+      "Cover_Letter",
+    );
 
     toast("Generating PDF...");
 
+    const html = `<!DOCTYPE html>
+<html>
+  <head><meta charset="utf-8" /></head>
+  <body>${element.outerHTML}</body>
+</html>`;
+
     generateCoverLetter(
       {
-        template: COVER_LETTER_TEMPLATE_ID,
-        name: toFileName(formValues.letterName || fallbackName, "Cover_Letter"),
-        applicantId,
-        letter,
+        template: html,
+        name: fileName,
+        applicantId: Number(applicantId),
+        watermark: false,
+        logoBase64: logoSrc ?? "",
+        watermarkBase64: "",
       },
       {
-        onSuccess: () => toast.success("Cover letter generated"),
+        onSuccess: (result) => {
+          if (typeof result === "string") {
+            window.open(result, "_blank");
+          } else {
+            const url = window.URL.createObjectURL(result);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.URL.revokeObjectURL(url);
+          }
+
+          toast.success("PDF downloaded");
+        },
         onError: (error) => toast.error(getErrorMessage(error)),
       },
     );
@@ -603,6 +641,16 @@ const CreateCoverLetter = () => {
             </div>
           </div>
         </section>
+      </div>
+
+      {/* Hidden off-screen render — used only for PDF generation */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 -left-[9999px] -z-10"
+      >
+        <div ref={downloadRef}>
+          <CoverLetterTemplate1 letter={letter} width={A4_W} />
+        </div>
       </div>
 
       <AlertDialog

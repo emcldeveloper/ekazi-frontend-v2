@@ -24,7 +24,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
-import { DEFAULT_IMG, IMG_BASE } from "@/config";
+import { BASE_URL, DEFAULT_IMG, IMG_BASE } from "@/config";
 import { getErrorMessage } from "@/utils/axios-helpers";
 import { useJobDetails, useSaveJob } from "@/hooks/jobs";
 
@@ -65,6 +65,10 @@ const JobDetails = ({ jobId }: JobDetailsProps) => {
   const numberOfApplications = job?.job_email
     ? (job?.total_non_user_applicants ?? 0)
     : (job?.total_applicants ?? 0);
+
+  const logo = job?.client?.logo;
+  const primaryLogo = logo ? `${BASE_URL}/${logo}` : DEFAULT_IMG;
+  const secondaryLogo = logo ? `${IMG_BASE}/${logo}` : DEFAULT_IMG;
 
   const shareTitle = `Job Opening: ${
     job?.position?.name
@@ -217,13 +221,24 @@ const JobDetails = ({ jobId }: JobDetailsProps) => {
     <div className="space-y-4 my-5">
       {/* Header */}
       <div className="flex gap-4 items-center">
-        <img
-          src={`${IMG_BASE}${job?.client?.logo || ""}`}
-          alt={job?.client?.name || "Company Logo"}
-          className="object-contain max-w-[120px] max-h-[75px]"
-          onError={(e) => (e.currentTarget.src = DEFAULT_IMG)}
-        />
+        <div className="w-[120px] h-[75px] flex items-center justify-center">
+          <img
+            key={primaryLogo}
+            src={primaryLogo}
+            alt={job?.client?.name || "Company Logo"}
+            className="max-h-full max-w-full object-contain"
+            onError={({ currentTarget: img }) => {
+              const attempted = img.getAttribute("src");
 
+              if (attempted === DEFAULT_IMG) return;
+
+              img.src =
+                attempted === primaryLogo && secondaryLogo !== primaryLogo
+                  ? secondaryLogo
+                  : DEFAULT_IMG;
+            }}
+          />
+        </div>
         <div className="text-start">
           <h2 className="font-semibold text-lg">{job?.position?.name}</h2>
           <p className="text-sm text-muted-foreground">{job?.client?.name}</p>

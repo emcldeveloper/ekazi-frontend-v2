@@ -8,19 +8,18 @@ import sitemap from "vite-plugin-sitemap";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+// The sitemap plugin adds "/" automatically, so it is not listed here.
 const staticRoutes = [
-  "/",
   "/cv-builder",
   "/salary-calculator",
   "/jobs",
   "/login",
   "/register",
   "/employers",
+  "/employers/request-demo",
   "/candidates",
-  "/about",
-  "/pricelists",
+  "/pricing",
   "/articles",
-  "/contact",
 ];
 
 // https://vite.dev/config/

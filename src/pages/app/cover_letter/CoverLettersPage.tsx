@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Download, Paperclip, Pencil, Plus, Trash2 } from "lucide-react";
+import { Download, Plus, Trash2 } from "lucide-react";
 
 import {
   AlertDialog,
@@ -13,51 +13,31 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import { useUser } from "@/hooks/auth/useUser";
+import { useCoverLetterList } from "@/hooks/cv";
+import type { CoverLetterFile } from "@/@types/cover-letter";
 
 const ROUTES = {
   newLetter: "/app/cover-letters/new",
-  editLetter: (id: string) => `/app/cover-letters/${id}/edit`,
-  profile: "/app/profile",
-  applyByEmail: (letterId: string) =>
-    `/app/apply-by-email?letterId=${letterId}`,
 };
 
-interface CoverLetter {
-  id: string;
-  title: string;
-  jobTitle: string;
-  company: string;
-  template: string;
-  edited: string;
-}
+const formatFileSize = (size: string) => {
+  const bytes = Number(size);
+  if (!Number.isFinite(bytes) || bytes <= 0) return null;
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+};
 
-// TODO: replace with the candidate's name from your API.
-const CANDIDATE_NAME = "Ibrahim S Herith";
-
-// TODO: replace with the candidate's letters from your API.
-const SAMPLE_LETTERS: CoverLetter[] = [
-  {
-    id: "1",
-    title: "Software roles",
-    jobTitle: "Software Engineer",
-    company: "Tech companies",
-    template: "Modern",
-    edited: "Edited 2 days ago",
-  },
-  {
-    id: "2",
-    title: "Vodacom – Electrician",
-    jobTitle: "Maintenance Electrician",
-    company: "Vodacom Tanzania Plc",
-    template: "Classic",
-    edited: "Edited Oct 12",
-  },
-];
+/** File name without the `.pdf` extension and the trailing timestamp. */
+const getLetterTitle = (letter: CoverLetterFile) =>
+  letter.file_name.replace(/\.pdf$/i, "").replace(/_\d{10,}$/, "") ||
+  letter.file_name;
 
 const ICON_BUTTON_CLASS =
   "size-11 shrink-0 rounded-xl border-slate-200 bg-white text-slate-700 shadow-none hover:bg-slate-50";
 
-function LetterPreview() {
+function LetterPreview({ candidateName }: { candidateName: string }) {
   return (
     <div
       aria-hidden="true"
@@ -65,7 +45,7 @@ function LetterPreview() {
     >
       <div className="h-full overflow-hidden rounded-t-md bg-white shadow-lg shadow-slate-900/10">
         <div className="h-8 truncate bg-[#1D4FA3] px-4 py-2 text-xs font-bold text-white">
-          {CANDIDATE_NAME}
+          {candidateName}
         </div>
         <div className="space-y-2 p-4">
           <div className="h-1.5 w-2/5 rounded-full bg-[#ECECF3]" />
@@ -81,9 +61,20 @@ function LetterPreview() {
 
 export default function CoverLettersPage() {
   const navigate = useNavigate();
-  const [letterToDelete, setLetterToDelete] = useState<CoverLetter | null>(
+  const [letterToDelete, setLetterToDelete] = useState<CoverLetterFile | null>(
     null,
   );
+  const { data: user } = useUser();
+  const { data: coverLetterData, isLoading, isError } = useCoverLetterList();
+
+  // The endpoint may return a single letter object or a list.
+  const rawLetters = coverLetterData?.data;
+  const letters: CoverLetterFile[] = Array.isArray(rawLetters)
+    ? rawLetters
+    : rawLetters
+      ? [rawLetters]
+      : [];
+  const candidateName = user?.name || user?.username || "";
 
   return (
     <div className="space-y-4">
@@ -120,53 +111,52 @@ export default function CoverLettersPage() {
           </span>
         </button>
 
-        {SAMPLE_LETTERS.map((letter) => (
+        {isLoading &&
+          Array.from({ length: 2 }).map((_, index) => (
+            <div
+              key={index}
+              aria-hidden="true"
+              className="min-h-72 animate-pulse rounded-3xl bg-muted"
+            />
+          ))}
+
+        {letters.map((letter) => {
+          const title = getLetterTitle(letter);
+          const size = formatFileSize(letter.file_size);
+
+          return (
           <article
             key={letter.id}
             className="flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200/70 bg-white"
           >
-            <LetterPreview />
+            <LetterPreview candidateName={candidateName} />
 
             <div className="flex flex-1 flex-col p-5 sm:px-7">
               <h2 className="truncate text-lg font-bold text-slate-950">
-                {letter.title}
+                {title}
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
-                {letter.jobTitle} · {letter.company}
+              <p className="mt-1 truncate text-sm text-slate-600">
+                {letter.file_name}
               </p>
               <p className="mt-2 text-sm text-slate-400">
-                {letter.template} <span className="mx-1">·</span>{" "}
-                {letter.edited}
+                <span className="capitalize">{letter.template_name}</span>
+                {size && (
+                  <>
+                    <span className="mx-1">·</span>
+                    {size}
+                  </>
+                )}
               </p>
 
-              <div className="mt-auto flex items-center gap-2 pt-6">
-                <Button
-                  type="button"
-                  onClick={() => navigate(ROUTES.applyByEmail(letter.id))}
-                  className="h-11 min-w-0 flex-1 rounded-xl bg-[#FEEFE6] px-3 font-semibold text-[#C2410C] shadow-none hover:bg-[#FDE3D3]"
-                >
-                  <Paperclip className="size-4 shrink-0" aria-hidden="true" />
-                  <span className="truncate">Use to apply</span>
-                </Button>
+              <div className="mt-auto flex items-center justify-end gap-2 pt-6">
                 <Button
                   type="button"
                   variant="outline"
                   size="icon"
-                  onClick={() => navigate(ROUTES.editLetter(letter.id))}
-                  aria-label={`Edit ${letter.title}`}
-                  title="Edit"
-                  className={ICON_BUTTON_CLASS}
-                >
-                  <Pencil className="size-4" aria-hidden="true" />
-                </Button>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  onClick={() => {
-                    // TODO: download the letter as a PDF.
-                  }}
-                  aria-label={`Download ${letter.title} as PDF`}
+                  onClick={() =>
+                    window.open(letter.file_url, "_blank", "noopener")
+                  }
+                  aria-label={`Download ${title} as PDF`}
                   title="Download PDF"
                   className={ICON_BUTTON_CLASS}
                 >
@@ -177,7 +167,7 @@ export default function CoverLettersPage() {
                   variant="outline"
                   size="icon"
                   onClick={() => setLetterToDelete(letter)}
-                  aria-label={`Delete ${letter.title}`}
+                  aria-label={`Delete ${title}`}
                   title="Delete"
                   className={`${ICON_BUTTON_CLASS} hover:border-red-200 hover:bg-red-50 hover:text-red-600`}
                 >
@@ -186,8 +176,15 @@ export default function CoverLettersPage() {
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </section>
+
+      {isError && (
+        <p role="alert" className="text-sm text-destructive">
+          We couldn’t load your cover letters. Please try again later.
+        </p>
+      )}
 
       <AlertDialog
         open={letterToDelete !== null}
@@ -199,7 +196,7 @@ export default function CoverLettersPage() {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this cover letter?</AlertDialogTitle>
             <AlertDialogDescription>
-              “{letterToDelete?.title}” will be permanently deleted. This can’t
+              “{letterToDelete ? getLetterTitle(letterToDelete) : ""}” will be permanently deleted. This can’t
               be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>

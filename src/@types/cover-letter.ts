@@ -20,11 +20,31 @@ export interface CoverLetterContent {
   paragraphs: string[];
 }
 
+/** A generated cover letter PDF saved for the applicant. */
+export interface CoverLetterFile {
+  id: string;
+  applicant_id: string;
+  file_name: string;
+  file_url: string;
+  mime_type: string;
+  file_size: string;
+  template_name: string;
+}
+
+export interface CoverLetterListResponse {
+  success: boolean;
+  message: string;
+  /** The API may return a single letter or a list. */
+  data: CoverLetterFile | CoverLetterFile[] | null;
+}
+
 export interface GenerateCoverLetterPayload {
-  /** Template number, e.g. "1". */
+  /** Full HTML document of the rendered letter. */
   template: string;
   /** PDF file name without the extension. */
   name: string;
-  applicantId: number;
-  letter: CoverLetterContent;
+  applicantId?: number;
+  watermark?: boolean;
+  logoBase64?: string;
+  watermarkBase64?: string;
 }
