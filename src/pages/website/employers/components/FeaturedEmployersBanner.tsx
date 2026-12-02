@@ -12,8 +12,7 @@ type FeaturedEmployersBannerProps = {
   className?: string;
 };
 
-const heroImage =
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80&auto=format&fit=crop";
+const heroImage = "/assets/images/landing-hero.png";
 
 const FeaturedEmployersBanner: React.FC<FeaturedEmployersBannerProps> = ({
   className = "",
@@ -43,9 +42,9 @@ const FeaturedEmployersBanner: React.FC<FeaturedEmployersBannerProps> = ({
         />
       </div>
 
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
         {/* Content */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-5">
           <span className="animate__animated animate__fadeInDown inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-medium text-Orange shadow-sm backdrop-blur sm:text-sm">
             <Building2 size={14} />
             For employers
@@ -61,7 +60,7 @@ const FeaturedEmployersBanner: React.FC<FeaturedEmployersBannerProps> = ({
             </span>
           </h1>
 
-          <p className="animate__animated animate__fadeInLeft mt-6 max-w-xl text-base leading-relaxed text-gray-600 sm:text-lg">
+          <p className="animate__animated animate__fadeInLeft mt-6 max-w-xl text-base leading-relaxed text-muted-foreground">
             Publish jobs, manage applicants, collaborate with your hiring team
             and recruit exceptional talent, all from one powerful dashboard.
           </p>
@@ -96,12 +95,11 @@ const FeaturedEmployersBanner: React.FC<FeaturedEmployersBannerProps> = ({
         </div>
 
         {/* Media */}
-        <div className="relative mx-auto w-full max-w-xl lg:col-span-6 lg:max-w-none">
-          <div className="absolute -inset-3 -z-10 rotate-2 rounded-[2rem] bg-linear-to-br from-Orange to-orange-300 opacity-90 shadow-2xl shadow-orange-500/30" />
+        <div className="mx-auto w-full max-w-2xl lg:col-span-7 lg:max-w-none">
           <img
             src={heroImage}
-            alt="A diverse team collaborating around laptops in a modern office"
-            className="h-72 w-full rounded-3xl object-cover shadow-2xl shadow-slate-900/20 sm:h-[400px]"
+            alt="eKazi employer dashboard on desktop and mobile"
+            className="h-auto w-full object-contain mix-blend-multiply"
           />
         </div>
       </div>

@@ -51,7 +51,7 @@ const SalaryCalculatorPage = () => {
           />
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 md:pb-28 md:pt-16">
+        <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 md:pb-28 md:pt-16">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-medium text-Orange shadow-sm backdrop-blur sm:text-sm">
               <Calculator size={14} />
@@ -60,7 +60,7 @@ const SalaryCalculatorPage = () => {
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-Blue sm:text-4xl lg:text-5xl">
               Know your <span className="text-Orange">take-home pay</span>
             </h1>
-            <p className="mt-3 text-base text-gray-600 sm:text-lg">
+            <p className="mt-3 text-base text-muted-foreground">
               Work out your net salary after tax and deductions in seconds.
               Useful when comparing job offers or negotiating your pay.
             </p>
@@ -70,7 +70,7 @@ const SalaryCalculatorPage = () => {
 
       {/* ===== CALCULATOR ===== */}
       <section className="relative z-10 -mt-14 bg-transparent md:-mt-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="rounded-3xl border border-gray-100 bg-white p-4 shadow-2xl shadow-slate-200/70 sm:p-6 lg:p-8">
             <div className="flex items-center justify-between mb-4">
               <h4 className="text-Blue font-semibold m-0">SALARY CALCULATOR</h4>
@@ -93,13 +93,13 @@ const SalaryCalculatorPage = () => {
           <div className="absolute -right-32 top-10 h-80 w-80 rounded-full bg-Orange/10 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-medium text-Orange sm:text-sm">
               <Info size={14} />
               How it works
             </span>
-            <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-Blue sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-Blue sm:text-4xl">
               From gross to <span className="text-Orange">net</span>
             </h2>
             <p className="mt-3 text-base text-gray-600 sm:text-lg">
@@ -135,7 +135,7 @@ const SalaryCalculatorPage = () => {
 
       {/* ===== CLOSING CTA ===== */}
       <section className="bg-white pb-16 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-Blue px-6 py-10 shadow-2xl shadow-slate-900/20 sm:px-10 md:flex-row md:items-center md:justify-between lg:px-14 lg:py-12">
             <div
               aria-hidden
@@ -146,7 +146,7 @@ const SalaryCalculatorPage = () => {
             </div>
 
             <div className="max-w-xl">
-              <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Ready to earn <span className="text-Orange">more</span>?
               </h2>
               <p className="mt-2 text-white/70">

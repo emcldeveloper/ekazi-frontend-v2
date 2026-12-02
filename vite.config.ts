@@ -20,6 +20,8 @@ const staticRoutes = [
   "/candidates",
   "/pricing",
   "/articles",
+  "/about",
+  "/contact",
 ];
 
 // https://vite.dev/config/

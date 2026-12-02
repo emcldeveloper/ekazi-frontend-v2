@@ -1,4 +1,4 @@
-import { useState, type MouseEvent, type ReactNode } from "react";
+import { type MouseEvent, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { IconType } from "react-icons";
 import {
@@ -7,16 +7,7 @@ import {
   BsInstagram,
   BsWhatsapp,
 } from "react-icons/bs";
-import {
-  ArrowRight,
-  ArrowUp,
-  ArrowUpRight,
-  MapPin,
-  Mail,
-  type LucideIcon,
-} from "lucide-react";
-import ContactModal from "./ContactModal";
-import MapModal from "./MapModal";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 const EMPLOYER_LOGIN = "https://api.ekazi.co.tz/login";
 
@@ -54,13 +45,6 @@ interface ColumnTitleProps {
   children: ReactNode;
 }
 
-interface ActionCardProps {
-  icon: LucideIcon;
-  title: string;
-  subtitle: string;
-  onClick: () => void;
-}
-
 export interface FooterProps {
   /** Called instead of navigating to /login for links that need sign-in (e.g. open a login modal). */
   onRequireAuth?: () => void;
@@ -94,7 +78,7 @@ const socials: SocialLink[] = [
 const jobSeekerLinks: FooterLinkItem[] = [
   { label: "Browse jobs", to: "/jobs" },
   { label: "Employers", to: "/employers" },
-  { label: "CV builder", to: "/cv-builder", badge: "Free" },
+  { label: "CV builder", to: "/cv-builder" },
   { label: "Salary calculator", to: "/salary-calculator" },
   { label: "View applications", to: "/login", requiresAuth: true },
   { label: "Job alerts", to: "/login", requiresAuth: true },
@@ -170,36 +154,9 @@ const ColumnTitle = ({ children }: ColumnTitleProps) => (
   </h6>
 );
 
-const ActionCard = ({
-  icon: Icon,
-  title,
-  subtitle,
-  onClick,
-}: ActionCardProps) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className="group flex w-full items-center gap-3 rounded-2xl border border-white/15 bg-white/10 p-3 text-left backdrop-blur transition hover:border-white/30 hover:bg-white/15"
-  >
-    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white transition group-hover:bg-Orange">
-      <Icon size={16} />
-    </span>
-    <span className="flex-1">
-      <span className="block text-sm font-medium text-white">{title}</span>
-      <span className="block text-xs text-white/60">{subtitle}</span>
-    </span>
-    <ArrowRight
-      size={15}
-      className="text-white/50 transition group-hover:translate-x-1 group-hover:text-white"
-    />
-  </button>
-);
-
 /* ---------- Footer ---------- */
 
 const Footer = ({ onRequireAuth }: FooterProps) => {
-  const [showModal, setShowModal] = useState<boolean>(false);
-  const [showMap, setShowMap] = useState<boolean>(false);
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -283,22 +240,10 @@ const Footer = ({ onRequireAuth }: FooterProps) => {
               <li>
                 <FooterLink item={{ label: "About us", to: "/about" }} />
               </li>
+              <li>
+                <FooterLink item={{ label: "Contact us", to: "/contact" }} />
+              </li>
             </ul>
-
-            <div className="mt-4 space-y-3">
-              <ActionCard
-                icon={MapPin}
-                title="Find our office"
-                subtitle="View on map"
-                onClick={() => setShowMap(true)}
-              />
-              <ActionCard
-                icon={Mail}
-                title="Contact us"
-                subtitle="We usually reply within a day"
-                onClick={() => setShowModal(true)}
-              />
-            </div>
           </div>
         </div>
       </div>
@@ -339,9 +284,6 @@ const Footer = ({ onRequireAuth }: FooterProps) => {
           </div>
         </div>
       </div>
-
-      <ContactModal show={showModal} handleClose={() => setShowModal(false)} />
-      <MapModal show={showMap} handleClose={() => setShowMap(false)} />
     </footer>
   );
 };

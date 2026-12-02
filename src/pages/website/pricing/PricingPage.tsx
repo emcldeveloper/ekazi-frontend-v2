@@ -4,10 +4,7 @@ import {
   ArrowRight,
   BadgeDollarSign,
   ChevronDown,
-  Headphones,
   HelpCircle,
-  ShieldCheck,
-  Zap,
 } from "lucide-react";
 
 import EmployerPricing from "./components/EmployerPricing";
@@ -43,25 +40,6 @@ const TAB_CONTENT: Record<
       "Post jobs, reach qualified candidates, and manage your hiring pipeline from a single, simple dashboard.",
   },
 };
-
-const TRUST = [
-  {
-    icon: ShieldCheck,
-    title: "Secure & private",
-    text: "Your data and payments are protected with industry-standard security.",
-  },
-  {
-    icon: Zap,
-    title: "Instant activation",
-    text: "Your plan goes live the moment payment is confirmed. No waiting.",
-  },
-  {
-    icon: Headphones,
-    title: "Real human support",
-    text: "Questions about your plan? Our team is here to help, every step of the way.",
-  },
-];
-
 const FAQS = [
   {
     q: "Can I change my plan later?",
@@ -110,7 +88,7 @@ const PricingPage = () => {
           />
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <div key={activeTab} className="pricing-fade max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-medium text-Orange shadow-sm backdrop-blur sm:text-sm">
               <BadgeDollarSign size={14} />
@@ -140,7 +118,7 @@ const PricingPage = () => {
               </span>
             </h1>
 
-            <p className="mt-4 text-base text-gray-600 sm:text-lg">
+            <p className="mt-4 text-base text-muted-foreground">
               {content.subtitle}
             </p>
           </div>
@@ -185,34 +163,10 @@ const PricingPage = () => {
           id="pricing-panel"
           role="tabpanel"
           aria-labelledby={`pricing-tab-${activeTab}`}
-          className="mx-auto max-w-7xl px-4 sm:px-6"
+          className="mx-auto max-w-6xl px-4 sm:px-6"
         >
           <div key={activeTab} className="pricing-fade">
             {isEmployer ? <EmployerPricing /> : <JobseekerPricing />}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== TRUST STRIP ===== */}
-      <section className="bg-white pb-16 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
-            {TRUST.map(({ icon: Icon, title, text }) => (
-              <div
-                key={title}
-                className="group flex gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl hover:shadow-orange-500/10"
-              >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-Orange transition-colors duration-300 group-hover:bg-Orange group-hover:text-white">
-                  <Icon size={22} />
-                </div>
-                <div>
-                  <h3 className="font-bold text-Blue">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-gray-600">
-                    {text}
-                  </p>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -223,7 +177,7 @@ const PricingPage = () => {
           <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-Blue/10 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-xs font-medium text-Orange sm:text-sm">
               <HelpCircle size={14} />
@@ -308,7 +262,7 @@ const PricingPage = () => {
 
       {/* ===== CLOSING CTA ===== */}
       <section className="bg-white pb-16 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-Blue px-6 py-10 shadow-2xl shadow-slate-900/20 sm:px-10 md:flex-row md:items-center md:justify-between lg:px-14 lg:py-12">
             <div
               aria-hidden

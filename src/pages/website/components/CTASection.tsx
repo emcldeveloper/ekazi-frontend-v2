@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Sparkles, type LucideIcon } from "lucide-react";
+import { ArrowRight, type LucideIcon } from "lucide-react";
 
 /* ---------- Types ---------- */
 
@@ -26,9 +26,7 @@ export interface CTASectionProps {
 /* ---------- Component ---------- */
 
 const CTASection = ({
-  eyebrow = "Your next role is waiting",
   title = "Ready to take the next step in your career?",
-  description = "Build a standout CV, discover jobs that fit you, and apply in one click.",
   primary = { label: "Register", to: "/register" },
   secondary = { label: "Browse jobs", to: "/jobs" },
 }: CTASectionProps) => {
@@ -54,16 +52,9 @@ const CTASection = ({
           <div className="relative flex flex-col items-start justify-between gap-10 lg:flex-row lg:items-center">
             {/* Text */}
             <div className="max-w-2xl">
-              <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-medium text-white backdrop-blur">
-                <Sparkles size={14} />
-                {eyebrow}
-              </span>
               <h2 className="text-3xl font-semibold leading-tight text-white md:text-4xl">
                 {title}
               </h2>
-              <p className="mt-3 max-w-lg text-base text-white/85">
-                {description}
-              </p>
 
               {/* Actions */}
               <div className="flex w-full flex-col gap-3 mt-4 sm:w-auto sm:flex-row lg:flex-col xl:flex-row">

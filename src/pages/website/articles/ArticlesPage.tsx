@@ -9,6 +9,12 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { useArticles } from "@/hooks/articles";
 import { useDebounce } from "@/hooks/useDebounce";
 import HomeLayout from "@/layouts/HomeLayout";
@@ -60,7 +66,7 @@ const ArticlesPage = () => {
           <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-Blue/10 blur-3xl" />
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-medium text-Orange shadow-sm sm:text-sm">
               <Newspaper size={14} />
@@ -71,61 +77,64 @@ const ArticlesPage = () => {
               Articles & <span className="text-Orange">Insights</span>
             </h1>
 
-            <p className="mt-3 text-base text-gray-600 sm:text-lg">
+            <p className="mt-3 text-base text-muted-foreground">
               Career advice, industry trends and practical guides to help you
               grow, fresh every week.
             </p>
-          </div>
-
-          {/* SEARCH */}
-          <div className="mt-8 max-w-2xl">
-            <label className="flex items-center gap-3 rounded-full border border-gray-100 bg-white px-5 py-3 shadow-xl shadow-slate-200/60 transition focus-within:border-orange-200 focus-within:ring-4 focus-within:ring-orange-50">
-              {isSearching ? (
-                <Loader2 className="size-5 shrink-0 animate-spin text-Orange" />
-              ) : (
-                <SearchIcon className="size-5 shrink-0 text-gray-400" />
-              )}
-
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => updateSearch(e.target.value)}
-                placeholder="Search articles by title or topic"
-                aria-label="Search articles"
-                className="w-full bg-transparent text-sm text-gray-800 outline-none placeholder:text-gray-400 sm:text-base [&::-webkit-search-cancel-button]:hidden"
-              />
-
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => updateSearch("")}
-                  aria-label="Clear search"
-                  className="flex size-7 shrink-0 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-600"
-                >
-                  <X size={16} />
-                </button>
-              )}
-            </label>
           </div>
         </div>
       </section>
 
       {/* ARTICLES */}
       <section className="bg-[#FAFAFA] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          {search && (
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <h2 className="text-2xl font-bold tracking-tight text-Blue sm:text-3xl">
-                  Search Results
-                </h2>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          {/* TOOLBAR: heading + search */}
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="min-w-0">
+              <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+                {search ? "Search Results" : "Latest Articles"}
+              </h2>
 
-                <p className="mt-2 text-sm text-gray-500">
-                  {`Showing results for "${search}"`}
-                </p>
-              </div>
+              <p className="mt-2 truncate text-sm text-muted-foreground">
+                {search
+                  ? `Showing results for "${search}"`
+                  : "Browse our latest career advice and guides."}
+              </p>
             </div>
-          )}
+
+            <div className="w-full sm:max-w-sm">
+              <InputGroup>
+                <InputGroupAddon>
+                  {isSearching ? (
+                    <Loader2 className="animate-spin text-Orange" />
+                  ) : (
+                    <SearchIcon />
+                  )}
+                </InputGroupAddon>
+
+                <InputGroupInput
+                  type="text"
+                  role="searchbox"
+                  value={search}
+                  onChange={(e) => updateSearch(e.target.value)}
+                  placeholder="Search articles by title or topic"
+                  aria-label="Search articles"
+                />
+
+                {search && (
+                  <InputGroupAddon align="inline-end">
+                    <InputGroupButton
+                      size="icon-xs"
+                      onClick={() => updateSearch("")}
+                      aria-label="Clear search"
+                    >
+                      <X />
+                    </InputGroupButton>
+                  </InputGroupAddon>
+                )}
+              </InputGroup>
+            </div>
+          </div>
 
           {/* LOADING STATE */}
           {showLoading ? (

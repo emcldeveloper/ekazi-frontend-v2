@@ -46,6 +46,8 @@ import AppArticleDetails from "./pages/app/articles/components/AppArticleDetails
 import AppCalculatorPage from "./pages/app/calculator/AppCalculatorPage";
 import SubscriptionPage from "./pages/app/subscription/SubscriptionPage";
 import SavedTemplatesPage from "./pages/app/documents/SavedTemplatesPage";
+import AboutPage from "./pages/website/about/AboutPage";
+import ContactPage from "./pages/website/contact/ContactPage";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -78,6 +80,8 @@ const App = () => {
               path="/salary-calculator"
               element={<SalaryCalculatorPage />}
             />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
 
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/verify" element={<VerifyAccountPage />} />

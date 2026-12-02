@@ -9,6 +9,12 @@ import {
   EmptyTitle,
 } from "@/components/ui/empty";
 import { Button } from "@/components/ui/button";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+} from "@/components/ui/input-group";
 import { DataPagination } from "@/components/data-pagination";
 
 import { useFeaturedCandidates } from "@/hooks/candidates";
@@ -97,7 +103,7 @@ const CandidatesPage = () => {
           />
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-medium text-Orange shadow-sm backdrop-blur sm:text-sm">
               <Users size={14} />
@@ -106,39 +112,10 @@ const CandidatesPage = () => {
             <h1 className="mt-4 text-3xl font-bold tracking-tight text-Blue sm:text-4xl lg:text-5xl">
               Find the right <span className="text-Orange">Candidates</span>
             </h1>
-            <p className="mt-3 text-base text-gray-600 sm:text-lg">
+            <p className="mt-3 text-base text-muted-foreground">
               Browse skilled professionals ready for their next role and connect
               with the right fit for your team.
             </p>
-          </div>
-
-          {/* Search */}
-          <div className="mt-8 max-w-2xl">
-            <label className="flex items-center gap-3 rounded-full border border-gray-100 bg-white px-5 py-3 shadow-xl shadow-slate-200/60 transition focus-within:border-orange-200 focus-within:ring-4 focus-within:ring-orange-50">
-              {isSearching ? (
-                <Loader2 className="h-5 w-5 shrink-0 animate-spin text-Orange" />
-              ) : (
-                <SearchIcon className="h-5 w-5 shrink-0 text-gray-400" />
-              )}
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => updateSearch(e.target.value)}
-                placeholder="Search by name, position or skill"
-                aria-label="Search candidates"
-                className="w-full bg-transparent text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:hidden"
-              />
-              {search && (
-                <button
-                  type="button"
-                  onClick={() => updateSearch("")}
-                  aria-label="Clear search"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-600"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
-            </label>
           </div>
         </div>
       </section>
@@ -147,12 +124,12 @@ const CandidatesPage = () => {
       <section className="bg-white py-10 lg:py-14">
         <div
           ref={resultsRef}
-          className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6"
+          className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6"
         >
-          {/* Results bar */}
-          {!isLoading && candidates.length > 0 && (
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-gray-500">
+          {/* Results toolbar: count + search */}
+          <div className="mb-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+            {!isLoading && candidates.length > 0 ? (
+              <p className="text-sm text-muted-foreground">
                 {typeof total === "number" ? (
                   <>
                     <span className="font-semibold text-Blue">
@@ -179,8 +156,40 @@ const CandidatesPage = () => {
                   </>
                 )}
               </p>
+            ) : (
+              <span />
+            )}
+
+            <div className="w-full sm:max-w-sm">
+              <InputGroup>
+                <InputGroupAddon>
+                  {isSearching ? (
+                    <Loader2 className="animate-spin text-Orange" />
+                  ) : (
+                    <SearchIcon />
+                  )}
+                </InputGroupAddon>
+                <InputGroupInput
+                  type="search"
+                  value={search}
+                  onChange={(e) => updateSearch(e.target.value)}
+                  placeholder="Search by name, position or skill"
+                  aria-label="Search candidates"
+                />
+                {search && (
+                  <InputGroupAddon align="inline-end">
+                    <InputGroupButton
+                      size="icon-xs"
+                      onClick={() => updateSearch("")}
+                      aria-label="Clear search"
+                    >
+                      <X />
+                    </InputGroupButton>
+                  </InputGroupAddon>
+                )}
+              </InputGroup>
             </div>
-          )}
+          </div>
 
           {isLoading ? (
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">

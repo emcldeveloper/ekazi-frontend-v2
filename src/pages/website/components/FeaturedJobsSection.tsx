@@ -49,7 +49,7 @@ const FeaturedJobsSection = () => {
         <div className="absolute -left-32 bottom-10 h-80 w-80 rounded-full bg-Blue/10 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-10">
         {/* Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -150,77 +150,3 @@ const FeaturedJobsSection = () => {
 };
 
 export default FeaturedJobsSection;
-
-// import { useNavigate } from "react-router-dom";
-// import { ArrowRight } from "lucide-react";
-// import { IconFolderCode } from "@tabler/icons-react";
-
-// import {
-//   Empty,
-//   EmptyDescription,
-//   EmptyHeader,
-//   EmptyMedia,
-//   EmptyTitle,
-// } from "@/components/ui/empty";
-// import { Button } from "@/components/ui/button";
-
-// import { useJobs } from "@/hooks/jobs";
-// import JobCard from "../jobs/JobCard";
-// import LoadingState from "@/components/loading-state";
-
-// const FeaturedJobsSection = () => {
-//   const navigate = useNavigate();
-
-//   const { data: jobsData, isLoading } = useJobs({});
-//   const jobs = jobsData?.data ?? [];
-
-//   return (
-//     <section className="">
-//       <div className="container mx-auto px-4 sm:px-10 py-8">
-//         <div className="flex items-center justify-between">
-//           <div>
-//             <h2 className="text-center text-3xl font-semibold text-Blue mb-10">
-//               Latest Jobs
-//             </h2>
-//           </div>
-
-//           <Button
-//             variant="link"
-//             onClick={() => navigate("/jobs")}
-//             className="text-Blue text-base"
-//           >
-//             View all jobs <ArrowRight className="w-4 h-4" />
-//           </Button>
-//         </div>
-
-//         {isLoading ? (
-//           <LoadingState />
-//         ) : jobs.length > 0 ? (
-//           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-//             {jobs.slice(0, 9).map((job: any) => (
-//               <div key={job.id}>
-//                 <JobCard job={job} />
-//               </div>
-//             ))}
-//           </div>
-//         ) : (
-//           <Empty>
-//             <EmptyHeader>
-//               <EmptyMedia variant="icon">
-//                 <IconFolderCode />
-//               </EmptyMedia>
-//               <EmptyTitle>No Jobs Available Yet</EmptyTitle>
-//               <EmptyDescription>
-//                 There are no job openings available right now. Please check back
-//                 later for new opportunities that match your skills and career
-//                 goals.
-//               </EmptyDescription>
-//             </EmptyHeader>
-//           </Empty>
-//         )}
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default FeaturedJobsSection;

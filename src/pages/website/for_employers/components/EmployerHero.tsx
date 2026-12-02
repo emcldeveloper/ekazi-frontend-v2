@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 export default function EmployerHero() {
   return (
-    <div className="relative mx-auto max-w-7xl px-6 flex flex-col items-center gap-10 text-center">
+    <div className="relative mx-auto max-w-6xl px-6 flex flex-col items-center gap-10 text-center">
       <div>
         <h1 className="mt-8 text-3xl md:text-5xl text-Blue capitalize font-bold">
           Hire smarter

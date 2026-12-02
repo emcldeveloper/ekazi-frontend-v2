@@ -45,12 +45,12 @@ const FeaturedCandidateSection = () => {
     <section className="relative overflow-hidden bg-white py-16">
       {/* background accents */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
+        <div className="absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-linear-to-r from-transparent via-gray-200 to-transparent" />
         <div className="absolute -left-32 top-10 h-80 w-80 rounded-full bg-Orange/10 blur-3xl" />
         <div className="absolute -right-32 bottom-10 h-80 w-80 rounded-full bg-Blue/10 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-10">
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-10">
         {/* Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
@@ -137,64 +137,3 @@ const FeaturedCandidateSection = () => {
 };
 
 export default FeaturedCandidateSection;
-
-// import { useNavigate } from "react-router-dom";
-// import { ArrowRight } from "lucide-react";
-
-// import { Button } from "@/components/ui/button";
-
-// import CandidateCard from "./candidates/CandidateCard";
-// import { useFeaturedCandidates } from "@/hooks/candidates";
-// import LoadingState from "@/components/loading-state";
-
-// const FeaturedCandidateSection = () => {
-//   const navigate = useNavigate();
-
-//   const { data: candidatesData, isLoading } = useFeaturedCandidates();
-//   const candidates = candidatesData?.data ?? [];
-
-//   return (
-//     <section className="w-full">
-//       <div className="container mx-auto px-4 sm:px-10 py-8">
-//         <div className="flex items-center justify-between">
-//           <div>
-//             <span className="text-Orange text-sm">Talent</span>
-//             <h2 className="text-center text-3xl font-semibold text-Blue mb-10">
-//               Featured Candidates
-//             </h2>
-//           </div>
-
-//           {/* Browse All */}
-
-//           <div>
-//             <Button
-//               variant="link"
-//               onClick={() => navigate("/candidates")}
-//               className="text-Blue text-base"
-//             >
-//               Browse all candidates <ArrowRight size={14} />
-//             </Button>
-//           </div>
-//         </div>
-
-//         {isLoading ? (
-//           <LoadingState />
-//         ) : candidates.length === 0 ? (
-//           <div className="h-20 text-center">No featured candidates found</div>
-//         ) : (
-//           <>
-//             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-//               {candidates.slice(0, 9).map((candidate: any) => (
-//                 <div key={candidate.id}>
-//                   <CandidateCard candidate={candidate} />
-//                 </div>
-//               ))}
-//             </div>
-//           </>
-//         )}
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default FeaturedCandidateSection;

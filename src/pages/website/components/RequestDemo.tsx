@@ -178,7 +178,7 @@ const RequestDemo = () => {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,var(--color-slate-300)_1px,transparent_0)]/40 bg-size-[24px_24px] mask-[linear-gradient(to_bottom,black,transparent_70%)]" />
         </div>
 
-        <div className="container mx-auto max-w-7xl px-4 py-10 sm:px-6 md:px-10">
+        <div className="container mx-auto max-w-6xl px-4 py-10 sm:px-6 md:px-10">
           <Button
             type="button"
             variant="ghost"

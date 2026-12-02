@@ -14,15 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import {
-  Building2,
-  Calculator,
-  ChevronDown,
-  FileText,
-  LogIn,
-  Menu,
-  UserPlus,
-} from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
@@ -41,7 +33,6 @@ type NavItem = {
   name: string;
   path: string;
   desc?: string;
-  icon?: React.ElementType;
 };
 
 const mainItems: NavItem[] = [
@@ -57,34 +48,34 @@ const toolItems: NavItem[] = [
     name: "CV Builder",
     path: "/cv-builder",
     desc: "Create a standout CV in minutes",
-    icon: FileText,
   },
   {
     name: "Salary Calculator",
     path: "/salary-calculator",
     desc: "Estimate your take-home pay",
-    icon: Calculator,
   },
 ];
 
 const employerItems: NavItem[] = [
   {
+    name: "Log in",
+    path: ROUTES.employerLogin,
+    desc: "Manage jobs and applicants",
+  },
+  {
     name: "Hire on eKazi",
     path: "/employers",
     desc: "See how eKazi helps you hire",
-    icon: Building2,
   },
   {
-    name: "Employer log in",
-    path: ROUTES.employerLogin,
-    desc: "Manage jobs and applicants",
-    icon: LogIn,
-  },
-  {
-    name: "Create employer account",
+    name: "Create Account",
     path: ROUTES.employerRegister,
     desc: "Start posting jobs today",
-    icon: UserPlus,
+  },
+  {
+    name: "Request Demo",
+    path: "/employers/request-demo",
+    desc: "Book a guided walkthrough with our team",
   },
 ];
 
@@ -118,22 +109,14 @@ const Logo = () => (
 );
 
 const MenuEntry = ({ item }: { item: NavItem }) => {
-  const Icon = item.icon;
   const body = (
-    <span className="flex items-start gap-3 py-0.5">
-      {Icon && (
-        <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted text-Orange">
-          <Icon size={16} />
-        </span>
-      )}
-      <span className="flex flex-col gap-0.5">
-        <span className="text-base font-semibold text-foreground">
-          {item.name}
-        </span>
-        {item.desc && (
-          <span className="text-xs text-muted-foreground">{item.desc}</span>
-        )}
+    <span className="flex flex-col gap-0.5 py-0.5">
+      <span className="text-base font-semibold text-foreground">
+        {item.name}
       </span>
+      {item.desc && (
+        <span className="text-xs text-muted-foreground">{item.desc}</span>
+      )}
     </span>
   );
 
@@ -155,6 +138,9 @@ type NavDropdownProps = {
 const NavDropdown = ({ label, items, active }: NavDropdownProps) => (
   <DropdownMenu>
     <DropdownMenuTrigger
+      openOnHover
+      delay={50}
+      closeDelay={150}
       render={
         <button
           type="button"
@@ -168,7 +154,11 @@ const NavDropdown = ({ label, items, active }: NavDropdownProps) => (
         className="transition-transform duration-200 group-data-popup-open:rotate-180"
       />
     </DropdownMenuTrigger>
-    <DropdownMenuContent align="start" sideOffset={0} className="w-full p-4">
+    <DropdownMenuContent
+      align="start"
+      sideOffset={0}
+      className="w-full p-5 rounded-xl"
+    >
       <DropdownMenuGroup>
         {items.map((item) => (
           <MenuEntry key={item.path} item={item} />
@@ -291,6 +281,7 @@ const Navbar = () => {
             Log in
           </Button>
           <Button
+            size="lg"
             onClick={() => navigate(ROUTES.candidateRegister)}
             className="text-base font-semibold bg-Orange hover:bg-Orange/80"
           >

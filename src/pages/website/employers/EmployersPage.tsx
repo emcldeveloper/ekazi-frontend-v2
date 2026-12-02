@@ -123,7 +123,7 @@ const EmployersPage = () => {
       <section className="bg-white py-16 lg:py-24">
         <div
           ref={directoryRef}
-          className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6"
+          className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6"
         >
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <SectionHeading
@@ -266,38 +266,6 @@ const EmployersPage = () => {
                   />
                 </div>
               )}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. CLOSING CTA */}
-      <section className="bg-white pb-16 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-Blue px-6 py-10 shadow-2xl shadow-slate-900/20 sm:px-10 md:flex-row md:items-center md:justify-between lg:px-14 lg:py-12">
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 -z-10"
-            >
-              <div className="absolute inset-0 bg-linear-to-br from-white/10 via-transparent to-black/25" />
-              <div className="absolute -right-16 -top-20 h-72 w-72 rounded-full bg-Orange/30 blur-3xl" />
-            </div>
-
-            <div className="max-w-xl">
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Ready to find your next{" "}
-                <span className="text-Orange">great hire</span>?
-              </h2>
-            </div>
-
-            <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-              <a
-                href={RECRUITMENT_LOGIN_URL}
-                className="inline-flex h-12 items-center justify-center gap-1 rounded-full bg-Orange px-7 font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:-translate-y-0.5 hover:bg-orange-600"
-              >
-                Register
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
           </div>
         </div>
       </section>

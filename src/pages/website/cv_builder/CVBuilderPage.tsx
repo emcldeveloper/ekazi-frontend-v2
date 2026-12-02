@@ -109,7 +109,7 @@ const CVBuilderPage = () => {
           />
         </div>
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
           {/* Content */}
           <div className="lg:col-span-7">
             <span className="animate__animated animate__fadeInDown inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-medium text-Orange shadow-sm backdrop-blur sm:text-sm">
@@ -266,7 +266,7 @@ const CVBuilderPage = () => {
 
       {/* ===== WHAT YOU CAN ADD ===== */}
       <section className="bg-white py-16 lg:py-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <SectionHeading
               badge="Your complete profile"
@@ -299,7 +299,7 @@ const CVBuilderPage = () => {
           <div className="absolute -right-32 top-10 h-80 w-80 rounded-full bg-Orange/10 blur-3xl" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             badge="How it works"
             icon={Send}
@@ -340,7 +340,7 @@ const CVBuilderPage = () => {
           id="templates"
           className="scroll-mt-24 bg-white py-16 lg:py-24"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionHeading
               badge="Templates"
               icon={LayoutTemplate}
@@ -385,7 +385,7 @@ const CVBuilderPage = () => {
 
       {/* ===== CLOSING CTA ===== */}
       <section className="bg-white pb-16 lg:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="relative isolate flex flex-col items-start gap-6 overflow-hidden rounded-3xl bg-Blue px-6 py-10 shadow-2xl shadow-slate-900/20 sm:px-10 md:flex-row md:items-center md:justify-between lg:px-14 lg:py-12">
             <div
               aria-hidden

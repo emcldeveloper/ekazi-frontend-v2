@@ -36,22 +36,22 @@ import JobCard from "./JobCard";
 const ALL = "all";
 
 const JobCardSkeleton = () => (
-  <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+  <div className="rounded-2xl border border-border bg-background p-5 shadow-sm">
     <div className="flex items-start gap-4">
-      <div className="h-16 w-16 shrink-0 animate-pulse rounded-xl bg-gray-100" />
+      <div className="h-16 w-16 shrink-0 animate-pulse rounded-xl bg-muted" />
       <div className="flex-1 space-y-2">
-        <div className="h-4 w-3/4 animate-pulse rounded bg-gray-100" />
-        <div className="h-3 w-1/2 animate-pulse rounded bg-gray-100" />
+        <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
+        <div className="h-3 w-1/2 animate-pulse rounded bg-muted" />
         <div className="flex gap-2 pt-2">
-          <div className="h-6 w-24 animate-pulse rounded-full bg-gray-100" />
-          <div className="h-6 w-20 animate-pulse rounded-full bg-gray-100" />
+          <div className="h-6 w-24 animate-pulse rounded-full bg-muted" />
+          <div className="h-6 w-20 animate-pulse rounded-full bg-muted" />
         </div>
-        <div className="h-3 w-1/3 animate-pulse rounded bg-gray-100" />
+        <div className="h-3 w-1/3 animate-pulse rounded bg-muted" />
       </div>
     </div>
-    <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
-      <div className="h-4 w-16 animate-pulse rounded bg-gray-100" />
-      <div className="h-9 w-24 animate-pulse rounded-full bg-gray-100" />
+    <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
+      <div className="h-4 w-16 animate-pulse rounded bg-muted" />
+      <div className="h-9 w-24 animate-pulse rounded-full bg-muted" />
     </div>
   </div>
 );
@@ -84,7 +84,6 @@ const JobsPage = () => {
   }) as any;
 
   const jobs = jobsData?.data ?? [];
-  const total = jobsData?.total ?? jobsData?.meta?.total;
   const isSearching = search !== debouncedSearch || (isFetching && !isLoading);
   const hasFilters = Boolean(debouncedSearch || industry);
 
@@ -128,7 +127,7 @@ const JobsPage = () => {
   return (
     <HomeLayout>
       {/* PAGE HEADER */}
-      <section className="relative isolate overflow-hidden bg-linear-to-br from-slate-50 via-white to-orange-50/60">
+      <section className="relative isolate overflow-hidden bg-linear-to-br from-muted via-background to-Orange/5">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full bg-Orange/20 blur-3xl" />
           <div className="absolute -bottom-40 -left-32 h-96 w-96 rounded-full bg-Blue/10 blur-3xl" />
@@ -146,28 +145,36 @@ const JobsPage = () => {
           />
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-3 py-1 text-xs font-medium text-Orange shadow-sm backdrop-blur sm:text-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-Orange/30 bg-background/80 px-3 py-1 text-xs font-medium text-Orange shadow-sm backdrop-blur sm:text-sm">
               <BriefcaseBusiness size={14} />
               Fresh opportunities
             </span>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-Blue sm:text-4xl lg:text-5xl">
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-Blue dark:text-foreground sm:text-4xl lg:text-5xl">
               Find your next <span className="text-Orange">Job</span>
             </h1>
-            <p className="mt-3 text-base text-gray-600 sm:text-lg">
+            <p className="mt-3 text-base text-muted-foreground">
               Explore open roles from top employers and filter by the industry
               that fits your skills.
             </p>
           </div>
+        </div>
+      </section>
 
+      {/* RESULTS */}
+      <section className="bg-background py-10 lg:py-14">
+        <div
+          ref={resultsRef}
+          className="mx-auto max-w-6xl scroll-mt-24 px-4 sm:px-6"
+        >
           {/* Search + industry */}
-          <div className="mt-8 flex max-w-3xl flex-col gap-2 rounded-2xl border border-gray-100 bg-white p-2 shadow-xl shadow-slate-200/60 transition focus-within:border-orange-200 sm:flex-row sm:items-center sm:rounded-full">
+          <div className="mb-5 flex flex-col gap-2 rounded-2xl border border-border bg-background p-2 transition focus-within:border-Orange/40 sm:flex-row sm:items-center sm:rounded-full">
             <label className="flex flex-1 items-center gap-3 px-4 py-2">
               {isSearching ? (
                 <Loader2 className="h-5 w-5 shrink-0 animate-spin text-Orange" />
               ) : (
-                <SearchIcon className="h-5 w-5 shrink-0 text-gray-400" />
+                <SearchIcon className="h-5 w-5 shrink-0 text-muted-foreground" />
               )}
               <input
                 type="search"
@@ -175,28 +182,28 @@ const JobsPage = () => {
                 onChange={(e) => updateSearch(e.target.value)}
                 placeholder="Job title, keyword or company"
                 aria-label="Search jobs"
-                className="w-full bg-transparent text-sm text-gray-800 placeholder:text-gray-400 focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:hidden"
+                className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none sm:text-base [&::-webkit-search-cancel-button]:hidden"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => updateSearch("")}
                   aria-label="Clear search"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-gray-400 transition hover:bg-gray-100 hover:text-gray-600"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
                 >
                   <X className="h-4 w-4" />
                 </button>
               )}
             </label>
 
-            <div className="hidden h-8 w-px bg-gray-200 sm:block" />
+            <div className="hidden h-8 w-px bg-border sm:block" />
 
-            <div className="flex items-center gap-2 border-t border-gray-100 px-2 pt-2 sm:w-64 sm:border-t-0 sm:pt-0">
-              <LayoutGrid className="ml-2 h-[18px] w-[18px] shrink-0 text-gray-400" />
+            <div className="flex items-center gap-2 border-t border-border px-2 pt-2 sm:w-64 sm:border-t-0 sm:pt-0">
+              <LayoutGrid className="ml-2 h-[18px] w-[18px] shrink-0 text-muted-foreground" />
               <Select value={industry || ALL} onValueChange={updateIndustry}>
                 <SelectTrigger
                   aria-label="Industry"
-                  className="h-10 w-full min-w-0 border-0 bg-transparent px-2 text-sm text-gray-700 shadow-none focus-visible:ring-0 sm:text-base"
+                  className="h-10 w-full min-w-0 border-0 bg-transparent px-2 text-sm shadow-none focus-visible:ring-0 sm:text-base"
                 >
                   <SelectValue placeholder="All industries">
                     {selectedIndustry
@@ -215,47 +222,18 @@ const JobsPage = () => {
               </Select>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* RESULTS */}
-      <section className="bg-white py-10 lg:py-14">
-        <div
-          ref={resultsRef}
-          className="mx-auto max-w-7xl scroll-mt-24 px-4 sm:px-6"
-        >
           {/* Results bar */}
-          {!isLoading && (jobs.length > 0 || hasFilters) && (
+          {!isLoading && hasFilters && (
             <div className="mb-6 flex flex-wrap items-center gap-3">
-              {jobs.length > 0 && (
-                <p className="text-base text-gray-500">
-                  {typeof total === "number" ? (
-                    <>
-                      <span className="font-semibold text-Blue">
-                        {total.toLocaleString()}
-                      </span>{" "}
-                      {total === 1 ? "job" : "jobs"}
-                    </>
-                  ) : (
-                    <>
-                      Showing{" "}
-                      <span className="font-semibold text-Blue">
-                        {jobs.length}
-                      </span>{" "}
-                      jobs
-                    </>
-                  )}
-                </p>
-              )}
-
               {debouncedSearch && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-gray-50 py-1 pl-3 pr-1 text-base text-gray-600">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-muted py-1 pl-3 pr-1 text-base text-muted-foreground">
                   "{debouncedSearch}"
                   <button
                     type="button"
                     onClick={() => updateSearch("")}
                     aria-label="Remove search filter"
-                    className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-gray-200"
+                    className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-muted"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -263,7 +241,7 @@ const JobsPage = () => {
               )}
 
               {industry && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-orange-50 py-1 pl-3 pr-1 text-base font-medium text-Orange">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-Orange/10 py-1 pl-3 pr-1 text-base font-medium text-Orange">
                   {selectedIndustry
                     ? capitalizeText(selectedIndustry.name)
                     : "Industry"}
@@ -271,7 +249,7 @@ const JobsPage = () => {
                     type="button"
                     onClick={() => updateIndustry(ALL)}
                     aria-label="Remove industry filter"
-                    className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-orange-100"
+                    className="flex h-5 w-5 items-center justify-center rounded-full hover:bg-Orange/20"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -282,7 +260,7 @@ const JobsPage = () => {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="text-base font-medium text-gray-500 underline-offset-4 hover:text-Orange hover:underline"
+                  className="text-base font-medium text-muted-foreground underline-offset-4 hover:text-Orange hover:underline"
                 >
                   Clear all
                 </button>
@@ -297,7 +275,7 @@ const JobsPage = () => {
               ))}
             </div>
           ) : jobs.length === 0 ? (
-            <div className="rounded-3xl border-2 border-dashed border-gray-200 bg-white/60 py-12">
+            <div className="rounded-3xl border-2 border-dashed border-border bg-background/60 py-12">
               <Empty>
                 <EmptyHeader>
                   <EmptyMedia variant="icon">
@@ -313,11 +291,7 @@ const JobsPage = () => {
                   </EmptyDescription>
                 </EmptyHeader>
                 {hasFilters && (
-                  <Button
-                    variant="outline"
-                    onClick={clearFilters}
-                    className="mt-4 h-10 rounded-full border-Blue/20 px-6 text-Blue hover:border-Orange hover:bg-Orange hover:text-white"
-                  >
+                  <Button variant="outline" onClick={clearFilters}>
                     Clear filters
                   </Button>
                 )}
@@ -343,7 +317,7 @@ const JobsPage = () => {
 
           {/* Pagination */}
           {!isLoading && jobs.length > 0 && (
-            <div className="mt-10 border-t border-gray-100 pt-6">
+            <div className="mt-10 border-t border-border pt-6">
               <DataPagination
                 page={jobsData?.page}
                 perPage={jobsData?.limit}

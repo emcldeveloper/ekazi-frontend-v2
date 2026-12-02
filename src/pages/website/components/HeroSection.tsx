@@ -26,7 +26,7 @@ const HeroSection = () => {
 
   return (
     <section className="bg-gray-50 py-16 lg:py-0">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 grid lg:grid-cols-2 gap-8 items-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 items-center">
         {/* LEFT CONTENT */}
         <div>
           <h1 className="animate__animated animate__fadeInDown text-4xl lg:text-5xl font-bold text-Blue leading-tight">
@@ -67,7 +67,7 @@ const HeroSection = () => {
               type="submit"
               className=" bg-Orange hover:bg-orange-500"
             >
-              Search jobs
+              Search
             </Button>
           </form>
 

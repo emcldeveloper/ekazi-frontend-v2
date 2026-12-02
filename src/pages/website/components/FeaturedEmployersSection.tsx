@@ -41,7 +41,7 @@ const FeaturedEmployersSection = () => {
         <div className="absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-Blue/10 blur-3xl" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
+      <div className="relative mx-auto max-w-6xl px-6 sm:px-10">
         {/* Heading */}
         <div className="max-w-2xl">
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-Blue sm:text-4xl">
@@ -53,7 +53,7 @@ const FeaturedEmployersSection = () => {
       {/* Logos */}
       <div className="relative mt-10 space-y-5 lg:mt-12">
         {isLoading ? (
-          <div className="mx-auto flex max-w-7xl gap-4 overflow-hidden px-4 sm:px-6">
+          <div className="mx-auto flex max-w-6xl gap-4 overflow-hidden px-4 sm:px-6">
             {Array.from({ length: 8 }).map((_, i) => (
               <div
                 key={i}
@@ -62,7 +62,7 @@ const FeaturedEmployersSection = () => {
             ))}
           </div>
         ) : companies.length === 0 ? (
-          <p className="mx-auto max-w-7xl px-4 text-sm text-gray-500 sm:px-6">
+          <p className="mx-auto max-w-6xl px-4 text-sm text-gray-500 sm:px-6">
             Featured employers will appear here soon.
           </p>
         ) : (
