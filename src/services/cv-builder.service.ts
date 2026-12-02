@@ -1,23 +1,41 @@
 import api from "@/lib/axios";
-import oldApi from "@/lib/axios-old";
 import type {
   CoverLetterListResponse,
   GenerateCoverLetterPayload,
 } from "@/@types/cover-letter";
-import type { CvListResponse } from "@/@types/cv";
+import type { CvListResponse, TemplatesMetaResponse } from "@/@types/cv";
 
-export const getCvCountApi = async () => {
-  const res = await oldApi.get("/applicant/getcvno");
+export const getTemplatesMeta = async (): Promise<TemplatesMetaResponse> => {
+  const res = await api.get<TemplatesMetaResponse>(
+    "/applicant/cv-template-downloads/templates",
+  );
   return res.data;
 };
 
-export const incrementCvCountApi = async (data: any) => {
-  const res = await oldApi.post("/applicant/countcv", data);
+export const singleTemplateMeta = async (id: number) => {
+  const res = await api.get(`/applicant/cv-template-downloads/templates/${id}`);
+  return res.data?.data;
+};
+
+export const incrementTemplateDownload = async (payload: {
+  template_id: number;
+  template_name: string;
+}) => {
+  const res = await api.post(
+    "/applicant/cv-template-downloads/increment-downloads",
+    payload,
+  );
   return res.data;
 };
 
-export const getCvProfileApi = async (applicantId: any) => {
-  const res = await oldApi.get(`/cv/cv_builder/${applicantId}`);
+export const incrementTemplateView = async (payload: {
+  template_id: number;
+  template_name: string;
+}) => {
+  const res = await api.post(
+    "/applicant/cv-template-downloads/increment-view",
+    payload,
+  );
   return res.data;
 };
 

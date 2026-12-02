@@ -99,10 +99,10 @@ const navItems: NavItem[] = [
         title: "Cover Letters",
         url: "/app/cover-letters",
       },
-      {
-        title: "Other Files",
-        url: "/app/other-files",
-      },
+      // {
+      //   title: "Other Files",
+      //   url: "/app/other-files",
+      // },
     ],
   },
   {

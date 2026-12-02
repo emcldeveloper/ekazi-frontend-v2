@@ -9,27 +9,28 @@ import { Badge } from "@/components/ui/badge";
 import { useCVData } from "@/context/TemplatesContext";
 
 import { TEMPLATES } from "./data/constants";
-import { useCVCount, useCVNormalized } from "@/hooks/cv";
+import {
+  useTemplatesMeta,
+  useCVNormalized,
+  useIncrementCvView,
+} from "@/hooks/cv";
 import TemplateThumbnail from "./components/TemplateThumbnail";
 
 export default function CVTemplatesPage() {
   const navigate = useNavigate();
 
   // CV counts
-  const { data } = useCVCount();
-  const viewCounts = data?.view_count || [];
+  const { data: templatesMetaData } = useTemplatesMeta();
+  const viewCounts = templatesMetaData?.data ?? [];
 
-  const getTemplateViewCount = (templateId: any) => {
-    if (!Array.isArray(viewCounts)) return 0;
+  const getTemplateViewCount = (templateId: number) => {
+    const found = viewCounts.find((item) => item.template_id === templateId);
 
-    const found = viewCounts.find(
-      (item) => Number(item.template_no) === Number(templateId),
-    );
-
-    return Number(found?.view ?? 0);
+    return found?.views ?? 0;
   };
 
   // Increment/Add cv counts
+  const { mutate: incrementView } = useIncrementCvView();
 
   const [activeTab, setActiveTab] = useState("all");
 
@@ -37,7 +38,9 @@ export default function CVTemplatesPage() {
   const payload = templateData;
   const profile = useCVNormalized(payload);
 
-  const handlePreview = (templateId: any) => {
+  const handlePreview = (templateId: number, templateName: string) => {
+    // Fire-and-forget: navigation shouldn't wait on the view count
+    incrementView({ template_id: templateId, template_name: templateName });
     navigate(`/app/templates/${templateId}`);
   };
 
@@ -100,7 +103,7 @@ export default function CVTemplatesPage() {
                 <Card
                   key={t.id}
                   onClick={() => {
-                    handlePreview(t.id);
+                    handlePreview(t.id, t.name);
                   }}
                   className="p-0  hover:border-gray-300 hover:shadow-lg transition-all overflow-hidden group cursor-pointer"
                 >

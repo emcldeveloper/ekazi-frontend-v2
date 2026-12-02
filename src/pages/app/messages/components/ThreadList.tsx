@@ -151,7 +151,7 @@ const ThreadList = ({
                 type="button"
                 onClick={() => onSelect(thread.id)}
                 aria-current={isActive ? "true" : undefined}
-                className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors hover:bg-muted/60 ${
+                className={`flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left transition-colors hover:bg-muted/90 cursor-pointer ${
                   isActive ? "bg-muted" : ""
                 }`}
               >
@@ -161,7 +161,7 @@ const ThreadList = ({
                 </Avatar>
 
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span className="flex items-baseline justify-between gap-2">
+                  <span className="flex items-baseline justify-between gap-2 text-sm">
                     <span className="truncate font-bold">{name}</span>
                     <time
                       dateTime={timestamp}
@@ -171,7 +171,7 @@ const ThreadList = ({
                     </time>
                   </span>
 
-                  <span className="flex items-center justify-between gap-2">
+                  <span className="flex items-center justify-between gap-2 text-sm">
                     <span
                       className={`truncate ${
                         unread > 0

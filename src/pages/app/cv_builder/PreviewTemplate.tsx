@@ -11,9 +11,10 @@ import { getErrorMessage } from "@/utils/axios-helpers";
 
 import { TEMPLATES } from "./data/constants";
 import {
-  useCVCount,
+  useTemplatesMeta,
   useCVNormalized,
   useGenerateCv,
+  useIncrementCVDownload,
   useLogoLoader,
   useSubscriptionPlans,
 } from "@/hooks/cv";
@@ -36,11 +37,6 @@ interface SelectedPaymentPlan {
   period: string;
 }
 
-interface TemplateViewCount {
-  template_no: number | string;
-  view?: number | string | null;
-}
-
 const PreviewTemplate = () => {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -52,17 +48,12 @@ const PreviewTemplate = () => {
     null,
   );
 
-  const { data: views } = useCVCount();
-  const viewCounts = views?.view_count || [];
-
-  const getTemplateViewCount = (id: number) => {
-    if (!Array.isArray(viewCounts)) return 0;
-    const found = viewCounts.find(
-      (item: TemplateViewCount) => Number(item.template_no) === Number(id),
-    );
-    return Number(found?.view ?? 0);
-  };
-  const selectedViewCount = getTemplateViewCount(templateId);
+  const { data: templatesMetaData } = useTemplatesMeta();
+  const selectedTemplateMeta = templatesMetaData?.data.find(
+    (item) => item.template_id === templateId,
+  );
+  const selectedViewCount = selectedTemplateMeta?.views ?? 0;
+  const selectedDownloadCount = selectedTemplateMeta?.download_count ?? 0;
 
   const { data: templateData } = useCVData() as { data?: Applicant };
   const applicant_id = templateData?.applicant_id;
@@ -105,6 +96,7 @@ const PreviewTemplate = () => {
 
   // Send the rendered template HTML to the PDF service and download the file.
   const { mutate: generateCv, isPending: isDownloading } = useGenerateCv();
+  const { mutate: incrementDownload } = useIncrementCVDownload();
 
   const downloadCv = (withWatermark: boolean) => {
     setShowModal(false);
@@ -151,6 +143,14 @@ const PreviewTemplate = () => {
           }
 
           toast.success("PDF downloaded");
+
+          // Fire-and-forget: a failed count shouldn't affect the download
+          if (selectedMeta) {
+            incrementDownload({
+              template_id: selectedMeta.id,
+              template_name: selectedMeta.name,
+            });
+          }
         },
         onError: (error) => {
           toast.error(getErrorMessage(error));
@@ -197,7 +197,7 @@ const PreviewTemplate = () => {
               <Eye size={16} /> {selectedViewCount}
             </span>
             <span className="flex items-center gap-2">
-              <Download size={16} /> {0}
+              <Download size={16} /> {selectedDownloadCount}
             </span>
           </div>
         </div>

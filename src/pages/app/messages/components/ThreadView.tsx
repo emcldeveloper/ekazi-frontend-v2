@@ -160,13 +160,7 @@ const ThreadView = ({
 
   const renderIntro = () => (
     <div className="flex flex-col items-center gap-3 pt-6 pb-10 text-center">
-      <Avatar size="lg">
-        <AvatarImage src={counterpartImage} alt={counterpartName} />
-        <AvatarFallback>{getInitials(counterpartName)}</AvatarFallback>
-      </Avatar>
-
       <div className="flex flex-col gap-1">
-        <h3 className="text-lg font-bold">{counterpartName}</h3>
         {thread?.subject && (
           <p className="text-muted-foreground">{thread.subject}</p>
         )}

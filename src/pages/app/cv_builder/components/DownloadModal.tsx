@@ -40,7 +40,7 @@ export default function DownloadModal({
 }) {
   return (
     <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="p-0 overflow-hidden sm:max-w-3xl">
+      <DialogContent className="p-0 overflow-hidden ">
         {/* Header */}
         <DialogHeader className="p-6 pb-4">
           <DialogTitle className="text-xl font-bold text-gray-900">
@@ -142,7 +142,7 @@ export default function DownloadModal({
             <div className="px-6 pb-2">
               <label className="flex flex-col gap-1">
                 <span className="text-sm font-medium text-gray-700">
-                  CV Name (optional)
+                  Template Name (optional)
                 </span>
                 <span className="text-xs text-gray-500">
                   eg: John Doe (TRA Intern)

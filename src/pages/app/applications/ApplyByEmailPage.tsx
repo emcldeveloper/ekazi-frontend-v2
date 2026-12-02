@@ -2,8 +2,17 @@ import { useState, type ChangeEvent } from "react";
 import { useForm } from "react-hook-form";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { ArrowLeft, FileText, Loader, Send, Upload, X } from "lucide-react";
+import {
+  ArrowLeft,
+  FileText,
+  FolderOpen,
+  Loader,
+  Send,
+  Upload,
+  X,
+} from "lucide-react";
 
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -17,6 +26,7 @@ import { useApplyJobByEmail, useJobDetails } from "@/hooks/jobs";
 import { toast } from "sonner";
 import { getErrorMessage } from "@/utils/axios-helpers";
 import { Card, CardContent } from "@/components/ui/card";
+import SavedDocumentsDialog from "./components/SavedDocumentsDialog";
 
 interface ApplyByEmailFormValues {
   first_name: string;
@@ -31,6 +41,13 @@ interface LocationState {
   jobId?: string;
 }
 
+// Files attached from saved documents are created with lastModified 0
+// (see SavedDocumentsDialog); uploads always carry a real timestamp.
+const isSavedDocument = (file: File) => file.lastModified === 0;
+
+const fileKey = (file: File) =>
+  `${file.name}-${file.size}-${file.lastModified}`;
+
 const ApplyJobByEmailPage = () => {
   const { state } = useLocation() as { state?: LocationState };
   const jobId = Number(state?.jobId);
@@ -40,7 +57,10 @@ const ApplyJobByEmailPage = () => {
   const { data: job } = useJobDetails(jobId);
   const { mutate: applyByEmail, isPending: isLoading } = useApplyJobByEmail();
 
-  const [filePreviews, setFilePreviews] = useState<string[]>([]);
+  // This page is also served on the public site, where there are no saved
+  // documents to choose from.
+  const isLoggedIn = Boolean(localStorage.getItem("token"));
+  const [isPickerOpen, setIsPickerOpen] = useState(false);
 
   const {
     register,
@@ -93,21 +113,17 @@ const ApplyJobByEmailPage = () => {
     });
   };
 
-  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const selectedFiles = Array.from(e.target.files ?? []);
+  const attachments = watch("attachments") ?? [];
 
-    if (!selectedFiles.length) return;
+  // Adds uploaded or saved files, skipping any already attached
+  const addAttachments = (newFiles: File[]) => {
+    if (!newFiles.length) return;
 
     const currentFiles = getValues("attachments") ?? [];
 
-    const combinedFiles = [...currentFiles, ...selectedFiles];
-
     const uniqueFiles = Array.from(
       new Map(
-        combinedFiles.map((file) => [
-          `${file.name}-${file.size}-${file.lastModified}`,
-          file,
-        ]),
+        [...currentFiles, ...newFiles].map((file) => [fileKey(file), file]),
       ).values(),
     );
 
@@ -116,23 +132,21 @@ const ApplyJobByEmailPage = () => {
       shouldDirty: true,
       shouldTouch: true,
     });
+  };
 
-    setFilePreviews(uniqueFiles.map((file) => file.name));
-
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    addAttachments(Array.from(e.target.files ?? []));
     e.target.value = "";
   };
+
   // Remove an attachment
   const removeAttachment = (index: number) => {
-    const files = watch("attachments") || [];
-
-    const updated = files.filter((_, i) => i !== index);
+    const updated = attachments.filter((_, i) => i !== index);
 
     setValue("attachments", updated, {
       shouldValidate: true,
       shouldDirty: true,
     });
-
-    setFilePreviews(updated.map((f) => f.name));
   };
 
   const employerEmail = job?.job_email?.name || "";
@@ -291,10 +305,29 @@ const ApplyJobByEmailPage = () => {
                 <div>
                   <h2 className="text-xl font-bold">Attachments</h2>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Add your CV, certificates and other documents as PDFs, up to
-                    5 MB each.
+                    {isLoggedIn
+                      ? "Choose a CV or cover letter you've saved, or upload PDFs up to 5 MB each."
+                      : "Add your CV, certificates and other documents as PDFs, up to 5 MB each."}
                   </p>
                 </div>
+
+                {isLoggedIn && (
+                  <>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => setIsPickerOpen(true)}
+                    >
+                      <FolderOpen aria-hidden="true" />
+                      Choose from my documents
+                    </Button>
+                    <SavedDocumentsDialog
+                      open={isPickerOpen}
+                      onOpenChange={setIsPickerOpen}
+                      onAdd={addAttachments}
+                    />
+                  </>
+                )}
 
                 <FieldGroup>
                   <Field className="relative">
@@ -317,7 +350,7 @@ const ApplyJobByEmailPage = () => {
 
                       <span className="min-w-0">
                         <span className="block text-sm font-semibold">
-                          Choose PDF files
+                          {isLoggedIn ? "Upload new PDF files" : "Choose PDF files"}
                         </span>
 
                         <span className="block text-xs font-normal text-muted-foreground">
@@ -327,30 +360,33 @@ const ApplyJobByEmailPage = () => {
                     </FieldLabel>
 
                     {/* Selected file previews */}
-                    {filePreviews.length > 0 && (
+                    {attachments.length > 0 && (
                       <ul className="space-y-2">
-                        {filePreviews.map((name, i) => (
+                        {attachments.map((file, i) => (
                           <li
-                            key={`${name}-${i}`}
-                            className="flex items-center gap-3 rounded-2xl border border-[#1D4FA3] bg-blue-50/60 p-3"
+                            key={fileKey(file)}
+                            className="flex items-center gap-3 rounded-2xl border border-border p-3"
                           >
-                            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#1D4FA3] text-white">
+                            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-Blue text-white">
                               <FileText className="size-4" aria-hidden="true" />
                             </span>
 
-                            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-slate-900">
-                              {name}
+                            <span className="min-w-0 flex-1 truncate text-sm font-semibold">
+                              {file.name}
                             </span>
+
+                            <Badge variant={isSavedDocument(file) ? "secondary" : "outline"}>
+                              {isSavedDocument(file) ? "Saved" : "Uploaded"}
+                            </Badge>
 
                             <Button
                               type="button"
                               variant="ghost"
                               size="icon"
-                              aria-label={`Remove ${name}`}
+                              aria-label={`Remove ${file.name}`}
                               onClick={() => removeAttachment(i)}
-                              className="size-9 shrink-0 rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600"
                             >
-                              <X className="size-4" aria-hidden="true" />
+                              <X aria-hidden="true" />
                             </Button>
                           </li>
                         ))}
