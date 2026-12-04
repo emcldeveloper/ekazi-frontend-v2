@@ -28,6 +28,7 @@ import {
   getLastMessage,
   getMessagePreview,
   getSenderId,
+  getUnreadCount,
   getUserImage,
   getUserName,
 } from "../utils";
@@ -138,7 +139,7 @@ const ThreadList = ({
           const counterpart = getCounterpart(thread, currentUserId);
           const name = getUserName(counterpart);
           const lastMessage = getLastMessage(thread);
-          const unread = thread.unread_count ?? 0;
+          const unread = getUnreadCount(thread);
           const isActive = activeId === thread.id;
           const isMine =
             !!lastMessage && getSenderId(lastMessage) === currentUserId;

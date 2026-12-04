@@ -49,6 +49,18 @@ export type ThreadParticipantRecord = {
   user?: CorrespondenceUser;
 };
 
+/** The other side of a thread, as returned in the list's `chat_with`. */
+export type ThreadChatWith = {
+  user_id: number;
+  first_name?: string | null;
+  last_name?: string | null;
+  full_name?: string | null;
+  username?: string | null;
+  profile_picture?: string | null;
+  email?: string | null;
+  participant_type?: string;
+};
+
 export type MessageAttachment = {
   id?: number;
   file_name?: string;
@@ -87,9 +99,12 @@ export type CorrespondenceThread = {
     company?: { id?: number; name?: string; company_name?: string } | null;
   } | null;
   participants?: ThreadParticipantRecord[];
+  chat_with?: ThreadChatWith[];
   latest_message?: ThreadMessage | null;
   last_message?: ThreadMessage | null;
   unread_count?: number;
+  applicant_unread_count?: number;
+  employer_unread_count?: number;
   created_at?: string;
   updated_at?: string;
 };

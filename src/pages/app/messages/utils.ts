@@ -3,6 +3,7 @@ import type {
   CorrespondenceUser,
   ThreadMessage,
   MessageAttachment,
+  ThreadChatWith,
   ThreadParticipantRecord,
 } from "@/@types/correspondences";
 import { BASE_URL } from "@/config";
@@ -46,12 +47,12 @@ export const toItem = <T>(response: unknown): T | undefined => {
 export const getUserName = (user?: CorrespondenceUser) => {
   if (!user) return "Unknown";
 
-  const fullName = [user.first_name, user.last_name]
-    .filter(Boolean)
-    .join(" ")
-    .trim();
+  const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ");
 
-  return user.name || fullName || user.username || user.email || "Unknown";
+  const name =
+    user.username || fullName || user.name || user.email || "Unknown";
+
+  return name.replace(/\s+/g, " ").trim() || "Unknown";
 };
 
 export const getInitials = (name: string) =>
@@ -79,14 +80,37 @@ export const getSenderId = (message: ThreadMessage) =>
 export const getMessageText = (message?: ThreadMessage | null) =>
   message?.message ?? message?.body ?? "";
 
+/** Unread messages for the job seeker (the applicant side of the thread). */
+export const getUnreadCount = (thread: CorrespondenceThread) =>
+  thread.applicant_unread_count ?? thread.unread_count ?? 0;
+
 export const getLastMessage = (thread: CorrespondenceThread) =>
   thread.latest_message ?? thread.last_message ?? null;
 
-/** The participant who isn't the current user (falls back to the first one). */
+const chatWithToUser = (chatWith: ThreadChatWith): CorrespondenceUser => ({
+  id: chatWith.user_id,
+  name: chatWith.full_name ?? undefined,
+  first_name: chatWith.first_name ?? undefined,
+  last_name: chatWith.last_name ?? undefined,
+  username: chatWith.username ?? undefined,
+  email: chatWith.email ?? undefined,
+  profile_picture: chatWith.profile_picture,
+});
+
+/**
+ * The person the current user is chatting with: the list's `chat_with`
+ * when present, otherwise the participant who isn't the current user
+ * (falling back to the first one).
+ */
 export const getCounterpart = (
   thread: CorrespondenceThread,
   currentUserId?: number,
 ) => {
+  const chatWith = thread.chat_with ?? [];
+  const otherChat =
+    chatWith.find((person) => person.user_id !== currentUserId) ?? chatWith[0];
+  if (otherChat) return chatWithToUser(otherChat);
+
   const participants = thread.participants ?? [];
   const other =
     participants.find((participant) => participant.user_id !== currentUserId) ??
