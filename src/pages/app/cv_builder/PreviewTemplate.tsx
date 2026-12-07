@@ -8,8 +8,14 @@ import { Button } from "@/components/ui/button";
 import { useCVData } from "@/context/TemplatesContext";
 import type { Applicant } from "@/@types/profile/profile";
 import { getErrorMessage } from "@/utils/axios-helpers";
+import { downloadFile } from "@/utils/file-helpers";
+import {
+  cloneWithInlineSpacing,
+  collectCss,
+  collectFontCss,
+} from "@/utils/collect-css";
 
-import { TEMPLATES } from "./data/constants";
+import { TAILWIND_TEMPLATE_IDS, TEMPLATES } from "./data/constants";
 import {
   useTemplatesMeta,
   useCVNormalized,
@@ -98,7 +104,7 @@ const PreviewTemplate = () => {
   const { mutate: generateCv, isPending: isDownloading } = useGenerateCv();
   const { mutate: incrementDownload } = useIncrementCVDownload();
 
-  const downloadCv = (withWatermark: boolean) => {
+  const downloadCv = async (withWatermark: boolean) => {
     setShowModal(false);
 
     const element = downloadRef.current;
@@ -109,10 +115,18 @@ const PreviewTemplate = () => {
 
     toast("Generating PDF...");
 
+    // Templates styled with Tailwind need their CSS and fonts sent along; the
+    // others are fully inline-styled.
+    const usesTailwind = TAILWIND_TEMPLATE_IDS.has(templateId);
+    const styles = usesTailwind
+      ? `<style>${await collectFontCss(element)}\n${collectCss(element)}</style>`
+      : "";
+    const content = usesTailwind ? cloneWithInlineSpacing(element) : element;
+
     const html = `<!DOCTYPE html>
 <html>
   <head><meta charset="utf-8" /></head>
-  <body>${element.outerHTML}</body>
+  <body>${styles}${content.outerHTML}</body>
 </html>`;
 
     generateCv(
@@ -128,19 +142,8 @@ const PreviewTemplate = () => {
         watermarkBase64: withWatermark ? (watermarkSrc ?? "") : "",
       },
       {
-        onSuccess: (result) => {
-          if (typeof result === "string") {
-            window.open(result, "_blank");
-          } else {
-            const url = window.URL.createObjectURL(result);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = finalFileName;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            window.URL.revokeObjectURL(url);
-          }
+        onSuccess: async (result) => {
+          await downloadFile(result, finalFileName);
 
           toast.success("PDF downloaded");
 

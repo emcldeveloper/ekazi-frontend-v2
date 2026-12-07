@@ -48,6 +48,7 @@ import {
   useLogoLoader,
 } from "@/hooks/cv";
 import { getErrorMessage } from "@/utils/axios-helpers";
+import { downloadFile } from "@/utils/file-helpers";
 
 import { A4_W } from "../cv_builder/data/constants";
 import CoverLetterTemplate1 from "./templates/CoverLetterTemplate1";
@@ -283,19 +284,8 @@ const CreateCoverLetter = () => {
         watermarkBase64: "",
       },
       {
-        onSuccess: (result) => {
-          if (typeof result === "string") {
-            window.open(result, "_blank");
-          } else {
-            const url = window.URL.createObjectURL(result);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = fileName;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            window.URL.revokeObjectURL(url);
-          }
+        onSuccess: async (result) => {
+          await downloadFile(result, `${fileName}.pdf`);
 
           toast.success("PDF downloaded");
         },

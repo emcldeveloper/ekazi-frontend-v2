@@ -66,6 +66,22 @@ import Template69 from "../templates/Template69";
 import Template7 from "../templates/Template7";
 import Template70 from "../templates/Template70";
 import Template71 from "../templates/Template71";
+import Template72 from "../templates/Template72";
+import Template73 from "../templates/Template73";
+import Template74 from "../templates/Template74";
+import Template75 from "../templates/Template75";
+import Template76 from "../templates/Template76";
+import Template77 from "../templates/Template77";
+import Template78 from "../templates/Template78";
+import Template79 from "../templates/Template79";
+import Template80 from "../templates/Template80";
+import Template81 from "../templates/Template81";
+import Template82 from "../templates/Template82";
+import Template83 from "../templates/Template83";
+import Template84 from "../templates/Template84";
+import Template85 from "../templates/Template85";
+import Template86 from "../templates/Template86";
+import Template87 from "../templates/Template87";
 import Template8 from "../templates/Template8";
 import Template9 from "../templates/Template9";
 
@@ -766,4 +782,153 @@ export const TEMPLATES = [
     accent: "#e68a5c",
     Component: Template71,
   },
+  {
+    id: 72,
+    category: "header",
+    tier: "basic",
+    name: "Magenta Noir Frame",
+    description: "Dark framed page, black photo header, magenta accents",
+    accent: "#c21f5b",
+    Component: Template72,
+  },
+  {
+    id: 73,
+    category: "header",
+    tier: "basic",
+    name: "Orange Studio Frame",
+    description: "Dark framed page, large photo header, orange accents",
+    accent: "#f36b21",
+    Component: Template73,
+  },
+  {
+    id: 74,
+    category: "header",
+    tier: "basic",
+    name: "Monochrome Editorial",
+    description: "Black full-width header, text only, no photo",
+    accent: "#171717",
+    Component: Template74,
+  },
+  {
+    id: 75,
+    category: "header-sidebar",
+    tier: "basic",
+    name: "Navy Gold Columns",
+    description: "Navy header with gold ribbon, two-column body",
+    accent: "#263f86",
+    Component: Template75,
+  },
+  {
+    id: 76,
+    category: "header",
+    tier: "basic",
+    name: "Navy Gold Classic",
+    description: "Navy header with gold ribbon, single-column body",
+    accent: "#263f86",
+    Component: Template76,
+  },
+  {
+    id: 77,
+    category: "header-sidebar",
+    tier: "basic",
+    name: "Navy Gold Ribbon",
+    description: "Navy header with notched gold ribbon",
+    accent: "#263f86",
+    Component: Template77,
+  },
+  {
+    id: 78,
+    category: "header",
+    tier: "basic",
+    name: "Mocha Scallop",
+    description: "Dark brown header with scallop-shaped photo",
+    accent: "#2e1311",
+    Component: Template78,
+  },
+  {
+    id: 79,
+    category: "classic",
+    tier: "basic",
+    name: "Cinzel Editorial",
+    description: "Minimal serif headings with a date column",
+    accent: "#262626",
+    Component: Template79,
+  },
+  {
+    id: 80,
+    category: "header",
+    tier: "basic",
+    name: "Amber Timeline",
+    description: "Centered dark header, amber timeline and cards",
+    accent: "#f5a500",
+    Component: Template80,
+  },
+  {
+    id: 81,
+    category: "header",
+    tier: "basic",
+    name: "Teal Executive",
+    description: "Centered navy header, overlapping photo, teal accents",
+    accent: "#2a9d8f",
+    Component: Template81,
+  },
+  {
+    id: 82,
+    category: "header",
+    tier: "basic",
+    name: "Amber Vertical Labels",
+    description: "Split dark and photo header, vertical section labels",
+    accent: "#f9ab00",
+    Component: Template82,
+  },
+  {
+    id: 83,
+    category: "classic",
+    tier: "basic",
+    name: "Slate and Gold",
+    description: "Clean white layout with slate headings and gold details",
+    accent: "#b08d57",
+    Component: Template83,
+  },
+  {
+    id: 84,
+    category: "classic",
+    tier: "basic",
+    name: "Navy Orange Clean",
+    description: "Clean white layout, navy headings with orange rules",
+    accent: "#0f2f7a",
+    Component: Template84,
+  },
+  {
+    id: 85,
+    category: "classic",
+    tier: "basic",
+    name: "Gold Diamond",
+    description: "Diamond photo, numbered sections and gold accents",
+    accent: "#e4a23c",
+    Component: Template85,
+  },
+  {
+    id: 86,
+    category: "classic",
+    tier: "basic",
+    name: "Burgundy Centered",
+    description: "Centered circular photo with burgundy headings",
+    accent: "#59081c",
+    Component: Template86,
+  },
+  {
+    id: 87,
+    category: "header",
+    tier: "basic",
+    name: "Bold Orange Block",
+    description: "Large photo header with bold orange blocks",
+    accent: "#ff5a00",
+    Component: Template87,
+  },
 ];
+
+// Templates styled with Tailwind classes instead of inline styles (72 and up)
+export const TAILWIND_TEMPLATE_IDS = new Set(
+  TEMPLATES.filter((t) => t.id >= 72).map((t) => t.id),
+);

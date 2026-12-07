@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { useUser } from "@/hooks/auth/useUser";
 import { useCoverLetterList } from "@/hooks/cv";
 import type { CoverLetterFile } from "@/@types/cover-letter";
+import { downloadFile } from "@/utils/file-helpers";
 
 const ROUTES = {
   newLetter: "/app/cover-letters/new",
@@ -154,7 +155,7 @@ export default function CoverLettersPage() {
                   variant="outline"
                   size="icon"
                   onClick={() =>
-                    window.open(letter.file_url, "_blank", "noopener")
+                    downloadFile(letter.file_url, `${title}.pdf`)
                   }
                   aria-label={`Download ${title} as PDF`}
                   title="Download PDF"

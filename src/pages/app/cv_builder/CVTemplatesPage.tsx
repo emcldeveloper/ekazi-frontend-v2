@@ -16,11 +16,31 @@ import {
 } from "@/hooks/cv";
 import TemplateThumbnail from "./components/TemplateThumbnail";
 
+// Kept outside the component so the order is drawn once per app load and
+// survives tab switches, refetches and returning from a preview.
+let shuffledTemplates: typeof TEMPLATES | null = null;
+
+const getShuffledTemplates = (getViews: (templateId: number) => number) => {
+  shuffledTemplates ??= TEMPLATES.map((template) => ({
+    template,
+    // Lower viewed templates get higher chance
+    score: getViews(template.id) + Math.random() * 50,
+  }))
+    .sort((a, b) => a.score - b.score)
+    .map(({ template }) => template);
+
+  return shuffledTemplates;
+};
+
 export default function CVTemplatesPage() {
   const navigate = useNavigate();
 
   // CV counts
-  const { data: templatesMetaData } = useTemplatesMeta();
+  const {
+    data: templatesMetaData,
+    isPending,
+    failureCount,
+  } = useTemplatesMeta();
   const viewCounts = templatesMetaData?.data ?? [];
 
   const getTemplateViewCount = (templateId: number) => {
@@ -28,6 +48,13 @@ export default function CVTemplatesPage() {
 
     return found?.views ?? 0;
   };
+
+  // The order depends on view counts, so wait for them (or a failed attempt)
+  const isOrderReady =
+    shuffledTemplates !== null || !isPending || failureCount > 0;
+  const templates = isOrderReady
+    ? getShuffledTemplates(getTemplateViewCount)
+    : [];
 
   // Increment/Add cv counts
   const { mutate: incrementView } = useIncrementCvView();
@@ -82,20 +109,17 @@ export default function CVTemplatesPage() {
           ))}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-5">
-          {TEMPLATES.filter((t) => {
-            if (activeTab === "all") return true;
-            return t.category === activeTab;
-          })
-            .sort((a, b) => {
-              const aViews = getTemplateViewCount(a.id);
-              const bViews = getTemplateViewCount(b.id);
+          {!isOrderReady &&
+            Array.from({ length: 6 }).map((_, index) => (
+              <div
+                key={index}
+                aria-hidden="true"
+                className="h-72 animate-pulse rounded-xl bg-muted"
+              />
+            ))}
 
-              // Lower viewed templates get higher chance
-              const aScore = aViews + Math.random() * 50;
-              const bScore = bViews + Math.random() * 50;
-
-              return aScore - bScore;
-            })
+          {templates
+            .filter((t) => activeTab === "all" || t.category === activeTab)
             .map((t) => {
               const TComp = t.Component;
               const viewCount = getTemplateViewCount(t.id);

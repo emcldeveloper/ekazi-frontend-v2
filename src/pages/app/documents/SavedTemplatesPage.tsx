@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/empty";
 import { useCvList } from "@/hooks/cv";
 import type { CvFile } from "@/@types/cv";
+import { downloadFile } from "@/utils/file-helpers";
 
 const ROUTES = {
   cvBuilder: "/app/cv-builder",
@@ -86,17 +87,8 @@ const SavedTemplatesPage = () => {
       ? [rawCvs]
       : [];
 
-  const downloadPdf = (cv: CvFile) => {
-    // Cross-origin files ignore `download` and open in a new tab instead.
-    const link = document.createElement("a");
-    link.href = cv.file_url;
-    link.download = cv.file_name;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-  };
+  const downloadPdf = (cv: CvFile) =>
+    downloadFile(cv.file_url, `${cv.file_name.replace(/[.]pdf$/i, "")}.pdf`);
 
   const showEmpty = !isLoading && !isError && cvs.length === 0;
 

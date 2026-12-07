@@ -55,11 +55,17 @@ export default function MultiPageA4Preview({
 
   useEffect(() => {
     if (!measureRef.current) return;
-    const timer = setTimeout(() => {
+    const measure = () => {
       const h = measureRef.current?.scrollHeight ?? 0;
       setPageCount(Math.max(1, Math.ceil(h / CONTENT_HEIGHT)));
-    }, 150);
-    return () => clearTimeout(timer);
+    };
+    const timer = setTimeout(measure, 150);
+    // Text reflows once a template's web font arrives
+    document.fonts.addEventListener("loadingdone", measure);
+    return () => {
+      clearTimeout(timer);
+      document.fonts.removeEventListener("loadingdone", measure);
+    };
   }, [children]);
 
   return (
