@@ -31,16 +31,18 @@ export const getCitizenships = async () => {
 };
 
 export const getRegions = async ({
+  countryId,
   page,
   limit,
   search,
 }: {
+  countryId?: number | null;
   page: number;
   limit: number;
   search: string;
 }) => {
   const res = await api.get("/regions", {
-    params: { page, limit, search },
+    params: { countryId, page, limit, search },
   });
   return res.data?.data;
 };

@@ -49,6 +49,7 @@ const BasicInfoModal = ({ applicant }: BasicInfoModalProps) => {
     register,
     handleSubmit,
     watch,
+    setValue,
     reset,
     control,
     formState: { errors },
@@ -80,17 +81,18 @@ const BasicInfoModal = ({ applicant }: BasicInfoModalProps) => {
       label: country.name,
     })) ?? [];
 
-  const { data: regions = [] } = useRegions({ search: searchRegion });
-
   const selectedCountry = watch("country_id");
 
-  const filteredRegions =
-    regions
-      ?.filter((region: Region) => region.country?.id === selectedCountry)
-      .map((region: Region) => ({
-        value: region.id,
-        label: region.name,
-      })) ?? [];
+  const { data: regions } = useRegions({
+    countryId: selectedCountry,
+    search: searchRegion,
+  });
+
+  const regionOptions =
+    regions?.map((region: Region) => ({
+      value: region.id,
+      label: region.name,
+    })) ?? [];
 
   useEffect(() => {
     if (!applicant) return;
@@ -292,9 +294,10 @@ const BasicInfoModal = ({ applicant }: BasicInfoModalProps) => {
                       value={countryOptions.find(
                         (option: OptionType) => option.value === field.value,
                       )}
-                      onChange={(option) =>
-                        field.onChange(option?.value ?? null)
-                      }
+                      onChange={(option) => {
+                        field.onChange(option?.value ?? null);
+                        setValue("region_id", null as unknown as number);
+                      }}
                       onInputChange={(inputValue) => {
                         setSearchCountry(inputValue);
                       }}
@@ -319,10 +322,12 @@ const BasicInfoModal = ({ applicant }: BasicInfoModalProps) => {
                       {...field}
                       isClearable
                       isDisabled={!selectedCountry}
-                      options={filteredRegions}
-                      value={filteredRegions.find(
-                        (option: OptionType) => option.value === field.value,
-                      )}
+                      options={regionOptions}
+                      value={
+                        regionOptions.find(
+                          (option: OptionType) => option.value === field.value,
+                        ) ?? null
+                      }
                       onChange={(option) =>
                         field.onChange(option?.value ?? null)
                       }

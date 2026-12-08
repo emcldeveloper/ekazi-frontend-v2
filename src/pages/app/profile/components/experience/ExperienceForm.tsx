@@ -67,6 +67,8 @@ const ExperienceForm = ({
     control,
     handleSubmit,
     reset,
+    watch,
+    setValue,
     register,
     formState: { errors },
   } = useForm<ExperiencePayload>();
@@ -98,7 +100,9 @@ const ExperienceForm = ({
       label: country.name,
     })) ?? [];
 
-  const { data: regions } = useRegions({});
+  const selectedCountry = watch("country_id");
+
+  const { data: regions } = useRegions({ countryId: selectedCountry });
   const regionOptions =
     regions?.map((region: Region) => ({
       value: region.id,
@@ -322,7 +326,10 @@ const ExperienceForm = ({
                 value={countryOptions.find(
                   (option: OptionType) => option.value === field.value,
                 )}
-                onChange={(option) => field.onChange(option?.value ?? null)}
+                onChange={(option) => {
+                  field.onChange(option?.value ?? null);
+                  setValue("region_id", null as unknown as number);
+                }}
               />
             )}
           />
@@ -343,10 +350,13 @@ const ExperienceForm = ({
               <SearchSelect
                 {...field}
                 isClearable
+                isDisabled={!selectedCountry}
                 options={regionOptions}
-                value={regionOptions.find(
-                  (option: OptionType) => option.value === field.value,
-                )}
+                value={
+                  regionOptions.find(
+                    (option: OptionType) => option.value === field.value,
+                  ) ?? null
+                }
                 onChange={(option) => field.onChange(option?.value ?? null)}
               />
             )}

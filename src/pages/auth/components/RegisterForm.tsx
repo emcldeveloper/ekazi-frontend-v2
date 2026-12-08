@@ -40,6 +40,7 @@ export default function RegisterForm() {
     handleSubmit,
     control,
     watch,
+    setValue,
     getValues,
     reset,
     formState: { errors },
@@ -71,18 +72,16 @@ export default function RegisterForm() {
       label: country.name,
     })) ?? [];
 
-  const { data: regions = [] } = useRegions({});
-
   const acceptedTerms = watch("terms");
   const selectedCountry = watch("country_id");
 
-  const filteredRegions =
-    regions
-      ?.filter((region: Region) => region.country?.id === selectedCountry)
-      .map((region: Region) => ({
-        value: region.id,
-        label: region.name,
-      })) ?? [];
+  const { data: regions } = useRegions({ countryId: selectedCountry });
+
+  const regionOptions =
+    regions?.map((region: Region) => ({
+      value: region.id,
+      label: region.name,
+    })) ?? [];
 
   const onSubmit = (data: RegisterPayload) => {
     const payload = {
@@ -91,7 +90,7 @@ export default function RegisterForm() {
       dob: data.dob,
       gender_id: data.gender_id,
       marital_status_id: data.marital_status_id,
-      region_id: data.gender_id,
+      region_id: data.region_id,
       phone: data.phone,
       address: data.address,
       email: data.email,
@@ -228,7 +227,10 @@ export default function RegisterForm() {
                     value={countryOptions.find(
                       (option: OptionType) => option.value === field.value,
                     )}
-                    onChange={(option) => field.onChange(option?.value ?? null)}
+                    onChange={(option) => {
+                      field.onChange(option?.value ?? null);
+                      setValue("region_id", null as unknown as number);
+                    }}
                   />
                 )}
               />
@@ -250,10 +252,12 @@ export default function RegisterForm() {
                     {...field}
                     isClearable
                     isDisabled={!selectedCountry}
-                    options={filteredRegions}
-                    value={filteredRegions.find(
-                      (option: OptionType) => option.value === field.value,
-                    )}
+                    options={regionOptions}
+                    value={
+                      regionOptions.find(
+                        (option: OptionType) => option.value === field.value,
+                      ) ?? null
+                    }
                     onChange={(option) => field.onChange(option?.value ?? null)}
                   />
                 )}
