@@ -7,7 +7,6 @@ import {
   Globe,
   Navigation,
   BadgeCheck,
-  Star,
   Users,
   Flag,
   ArrowUpRight,
@@ -15,35 +14,13 @@ import {
 } from "lucide-react";
 
 import { BASE_URL, DEFAULT_IMG, IMG_BASE } from "@/config";
-import JoinModal from "./components/JoinModal";
-import MessageModal from "./components/MessageModal";
-import RateModal from "./components/RateModal";
 import EmployerJobs from "./EmployerJobs";
 import { formatDate } from "@/utils/helpers";
+import { buildLocation, clean, getAddress } from "./employer-utils";
 
 interface EmployerDetailsProps {
   employer: any;
 }
-
-/** Treats null, "", "null", "1" and whitespace-only strings as empty, and collapses tabs/newlines. */
-const clean = (value?: string | null) => {
-  if (!value) return null;
-  const text = value.replace(/\s+/g, " ").trim();
-  return text && text !== "null" && text !== "1" ? text : null;
-};
-
-/** Supports both the details shape (addresses[]) and the list shape (client_location). */
-const getAddress = (employer: any) =>
-  employer.addresses?.[0] ?? employer.client_location ?? null;
-
-const buildLocation = (address: any) =>
-  [
-    clean(address?.sub_location),
-    clean(address?.region?.region_name),
-    clean(address?.region?.country?.name),
-  ]
-    .filter(Boolean)
-    .join(", ");
 
 const toUrl = (website: string) =>
   /^https?:\/\//i.test(website) ? website : `https://${website}`;
@@ -195,7 +172,7 @@ const EmployerDetails = ({ employer }: EmployerDetailsProps) => {
   return (
     <div className="space-y-10 py-8">
       {/* ===== HEADER ===== */}
-      <header className="space-y-6">
+      <header>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
           <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border bg-white shadow-sm">
             <img
@@ -220,7 +197,7 @@ const EmployerDetails = ({ employer }: EmployerDetailsProps) => {
               <h2 className="text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">
                 {employer.client_name}
               </h2>
-              {isVerified && (
+              {isVerified && isFeatured && (
                 <BadgeCheck
                   className="h-6 w-6 shrink-0 fill-primary text-primary-foreground"
                   aria-label="Verified employer"
@@ -235,16 +212,6 @@ const EmployerDetails = ({ employer }: EmployerDetailsProps) => {
             )}
 
             <div className="flex flex-wrap items-center gap-2">
-              {isVerified && (
-                <Pill icon={BadgeCheck} tone="success">
-                  Verified
-                </Pill>
-              )}
-              {isFeatured && (
-                <Pill icon={Star} tone="warning">
-                  Featured
-                </Pill>
-              )}
               {industry && (
                 <Pill icon={Building2} tone="primary">
                   {industry}
@@ -260,13 +227,6 @@ const EmployerDetails = ({ employer }: EmployerDetailsProps) => {
               )}
             </div>
           </div>
-        </div>
-
-        {/* Actions */}
-        <div className="flex flex-wrap items-center gap-3 border-y py-4">
-          <JoinModal employer={employer} />
-          <MessageModal clientId={employer.id} />
-          <RateModal clientId={employer.id} />
         </div>
       </header>
 

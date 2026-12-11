@@ -8,6 +8,7 @@ import AppLayout from "./layouts/AppLayout";
 import HomePage from "./pages/website/HomePage";
 import JobsPage from "./pages/website/jobs/JobsPage";
 import EmployersPage from "./pages/website/employers/EmployersPage";
+import EmployerDetailsPage from "./pages/website/employers/EmployerDetailsPage";
 import CVBuilderPage from "./pages/website/cv_builder/CVBuilderPage";
 import SalaryCalculatorPage from "./pages/website/salary_calculator/SalaryCalculatorPage";
 import PricingPage from "./pages/website/pricing/PricingPage";
@@ -70,6 +71,7 @@ const App = () => {
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/jobs/email" element={<EmailApplicationPage />} />
             <Route path="/employers" element={<EmployersPage />} />
+            <Route path="/employers/:id" element={<EmployerDetailsPage />} />
             <Route path="/employers/request-demo" element={<RequestDemo />} />
             <Route path="/candidates" element={<CandidatesPage />} />
             <Route path="/pricing" element={<PricingPage />} />

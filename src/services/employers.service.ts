@@ -23,6 +23,11 @@ export const fetchEmployers = async ({
   return res.data;
 };
 
+export const getEmployer = async (id: number) => {
+  const res = await api.get(`/featured-employers/${id}`);
+  return res.data?.data;
+};
+
 export const sendEmployerMessage = async (payload: EmployerMessagePayload) => {
   const res = await api.post("/employer/message", payload);
   return res.data;

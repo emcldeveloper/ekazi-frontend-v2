@@ -8,7 +8,7 @@ export const useContactUs = () => {
     mutationFn: contactUs,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["ratings"],
+        queryKey: ["contact-us"],
       });
     },
   });

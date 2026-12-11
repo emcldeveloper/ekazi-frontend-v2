@@ -1,4 +1,3 @@
+export * from "./useEmployer";
 export * from "./useEmployers";
 
-export * from "./useRateEmployer";
-export * from "./useSendEmployerMessage";
