@@ -37,6 +37,7 @@ import {
   getJobPdfFileName,
   shareJobPdf,
 } from "@/lib/jobPdf";
+import { capitalizeText } from "@/utils/helpers";
 
 interface JobDetailsProps {
   jobId: number;
@@ -240,7 +241,9 @@ const JobDetails = ({ jobId }: JobDetailsProps) => {
           />
         </div>
         <div className="text-start">
-          <h2 className="font-semibold text-lg">{job?.position?.name}</h2>
+          <h2 className="font-semibold text-lg">
+            {capitalizeText(job?.position?.name)}
+          </h2>
           <p className="text-sm text-muted-foreground">{job?.client?.name}</p>
         </div>
       </div>

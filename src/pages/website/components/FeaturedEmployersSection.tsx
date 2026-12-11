@@ -30,7 +30,7 @@ const FeaturedEmployersSection = () => {
   }, [companies]);
 
   const openEmployer = (employer: any) =>
-    navigate(`/employer/details`, { state: { client: employer } });
+    navigate(`/employer/${employer.id}`, { state: { client: employer } });
 
   return (
     <section className="relative overflow-hidden bg-white py-16">
